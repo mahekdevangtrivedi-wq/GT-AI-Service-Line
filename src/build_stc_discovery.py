@@ -78,26 +78,29 @@ def footer(s, dark=False):
                     for r_ in p_.runs: r_.font.color.rgb = WHITE
 
 
-# ============================================================ 1 cover (custom)
+# ============================================================ 1 cover (custom: question mark over a process network)
+import random
 s = blank(NIGHT)
-shp(s, MSO_SHAPE.OVAL, 6400000, -1600000, 7600000, 7600000, VIO, 20); shp(s, MSO_SHAPE.OVAL, -1800000, 4200000, 4600000, 4600000, TEAL, 14)
-for k in range(1, 4):   # orbit rings
-    d = 2600000 + k * 1250000
-    ring = shp(s, MSO_SHAPE.OVAL, 8700000 - d // 2, 3250000 - d // 2, d, d, None, line=LAV); alpha_line = ring.line; alpha_line.width = Pt(0.75)
-cx, cy, r = 8700000, 3250000, 1150000
-for (dx, dy), col in zip([(0, -640000), (-700000, 500000), (700000, 500000)], LENS_COL):
-    shp(s, MSO_SHAPE.OVAL, cx + dx - r, cy + dy - r, 2 * r, 2 * r, col, 62)
-for (dx, dy), (name, _) in zip([(0, -1030000), (-1180000, 800000), (1180000, 800000)], LENSES):
-    txt(s, cx + dx - 700000, cy + dy - 160000, 1400000, 320000, [[(name.upper(), True)]], size=11, color=WHITE, align=PP_ALIGN.CENTER)
-shp(s, MSO_SHAPE.OVAL, cx - 190000, cy + 20000 - 190000, 380000, 380000, GOLD)
-for ang, dist, dd, col in [(-35, 2150000, 150000, TEAL), (60, 2350000, 110000, GOLD), (150, 2200000, 130000, CORAL), (215, 2500000, 100000, LAV)]:
-    shp(s, MSO_SHAPE.OVAL, int(cx + dist * math.cos(math.radians(ang))) - dd // 2, int(cy + dist * math.sin(math.radians(ang))) - dd // 2, dd, dd, col)
+shp(s, MSO_SHAPE.OVAL, 6200000, -1900000, 7800000, 7800000, VIO, 16); shp(s, MSO_SHAPE.OVAL, -1700000, 4500000, 4400000, 4400000, TEAL, 12)
+txt(s, 6000000, -350000, 6000000, 6400000, [[("?", True)]], size=420, color=RGBColor(0x3A, 0x25, 0x62), align=PP_ALIGN.CENTER)
+rnd = random.Random(21); pts = []
+while len(pts) < 26:
+    x, y = rnd.randint(6500000, 11500000), rnd.randint(700000, 5700000)
+    if all((x - a_) ** 2 + (y - b_) ** 2 > 620000 ** 2 for a_, b_ in pts): pts.append((x, y))
+for i, (x1, y1) in enumerate(pts):
+    for x2, y2 in pts[i + 1:]:
+        if (x1 - x2) ** 2 + (y1 - y2) ** 2 < 1500000 ** 2:
+            c = s.shapes.add_connector(1, Emu(x1), Emu(y1), Emu(x2), Emu(y2)); c.line.color.rgb = RGBColor(0x7A, 0x62, 0xA8); c.line.width = Pt(0.9)
+hot = {3, 9, 15, 21}
+for i, (x, y) in enumerate(pts):
+    d = 300000 if i in hot else 150000
+    if i in hot: shp(s, MSO_SHAPE.OVAL, x - 330000, y - 330000, 660000, 660000, GOLD, 22)
+    shp(s, MSO_SHAPE.OVAL, x - d // 2, y - d // 2, d, d, GOLD if i in hot else (TEAL if i % 3 == 0 else WHITE))
 shp(s, MSO_SHAPE.RECTANGLE, 700000, 1300000, 80000, 2500000, TEAL)
 txt(s, 950000, 1250000, 5600000, 320000, [[("DISCOVERY SESSION", True)]], size=13, color=TEAL)
 txt(s, 950000, 1620000, 6000000, 1800000, [[("AI & Automation", True)], [("at STC Bahrain", True)]], size=44, color=WHITE, spacing=0)
 txt(s, 950000, 3480000, 4700000, 800000, "A conversation about where AI and automation could fit into how you work.", size=16, color=LAV)
-for k, (nm, _) in enumerate(LENSES):
-    pill(s, 950000 + k * 1500000, 4450000, 1380000, 380000, nm, LENS_COL[k] if k else VIO, size=11)
+txt(s, 950000, 4550000, 5000000, 320000, [[("10 open questions  \u00b7  your processes  \u00b7  your priorities", False)]], size=12.5, color=GOLD)
 txt(s, 950000, 5350000, 6000000, 320000, [[("Grant Thornton Bahrain", True)], [("AI Governance, Risk & Compliance", False)]], size=12, color=LAV, spacing=1)
 footer(s, True); add(s)
 
