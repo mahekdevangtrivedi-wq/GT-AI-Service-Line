@@ -99,7 +99,7 @@ for i, (x, y) in enumerate(pts):
 shp(s, MSO_SHAPE.RECTANGLE, 700000, 1300000, 80000, 2500000, TEAL)
 txt(s, 950000, 1250000, 5600000, 320000, [[("DISCOVERY SESSION", True)]], size=13, color=TEAL)
 txt(s, 950000, 1620000, 6000000, 1800000, [[("AI & Automation", True)], [("at STC Bahrain", True)]], size=44, color=WHITE, spacing=0)
-txt(s, 950000, 3480000, 4700000, 800000, "A conversation about where AI and automation could fit into how you work.", size=16, color=LAV)
+txt(s, 950000, 3480000, 4700000, 800000, "A discussion on where AI and automation can support STC Bahrain's processes.", size=16, color=LAV)
 txt(s, 950000, 4550000, 5000000, 320000, [[("10 open questions  \u00b7  your processes  \u00b7  your priorities", False)]], size=12.5, color=GOLD)
 txt(s, 950000, 5350000, 6000000, 320000, [[("Grant Thornton Bahrain", True)], [("AI Governance, Risk & Compliance", False)]], size=12, color=LAV, spacing=1)
 footer(s, True); add(s)
@@ -108,12 +108,12 @@ footer(s, True); add(s)
 s = blank(NIGHT)
 shp(s, MSO_SHAPE.OVAL, 7200000, -2200000, 6200000, 6200000, VIO, 22); shp(s, MSO_SHAPE.OVAL, 9400000, 3200000, 4400000, 4400000, TEAL, 18)
 shp(s, MSO_SHAPE.OVAL, -1500000, 4300000, 3600000, 3600000, CORAL, 14)
-txt(s, 700000, 560000, 6000000, 300000, [[("TODAY'S SESSION", True)]], size=12, color=TEAL)
-txt(s, 700000, 900000, 7800000, 1500000, [[("A conversation,", True)], [("not a pitch.", True)]], size=44, color=WHITE, spacing=0)
-txt(s, 700000, 2450000, 6400000, 900000, "We would like to understand how STC Bahrain works today and where AI and automation could genuinely help - in your words, from your point of view.", size=15, color=LAV)
-cards = [("01", "Listen", "Ten open questions about your vision, processes and priorities. No right or wrong answers.", TEAL),
-         ("02", "Explore", "Use three simple lenses - repetitive, time, resource - to spot where AI and automation could fit.", VIO),
-         ("03", "Agree", "Leave with a shared view of the most promising areas and the sensible next step.", CORAL)]
+txt(s, 700000, 560000, 6000000, 300000, [[("SESSION OBJECTIVES", True)]], size=12, color=TEAL)
+txt(s, 700000, 900000, 7800000, 1500000, [[("Understanding where AI and", True)], [("automation can add value", True)]], size=38, color=WHITE, spacing=0)
+txt(s, 700000, 2450000, 6400000, 900000, "This session is an opportunity to understand how STC Bahrain operates today and to explore, with your teams, where AI and automation could support your processes and priorities.", size=15, color=LAV)
+cards = [("01", "Understand", "Ten open questions on your vision, current processes and priorities.", TEAL),
+         ("02", "Identify", "Three lenses - repetitive work, time and resources - to identify where AI and automation could fit.", VIO),
+         ("03", "Align", "A shared view of the most promising areas and the recommended next step.", CORAL)]
 cw_ = 3350000
 for i, (n, h, d, col) in enumerate(cards):
     x = 700000 + i * (cw_ + 190000); y = 3750000
@@ -126,14 +126,14 @@ footer(s, True); add(s)
 
 # ============================================================ 3 automation vs AI
 s = blank(MIST)
-txt(s, 700000, 420000, 9000000, 300000, [[("TWO KINDS OF OPPORTUNITY", True)]], size=12, color=TEAL)
-txt(s, 700000, 720000, 10800000, 700000, [[("Automation and AI solve different problems - we will listen for both", True)]], size=26, color=PLUM)
+txt(s, 700000, 420000, 9000000, 300000, [[("OPPORTUNITY TYPES", True)]], size=12, color=TEAL)
+txt(s, 700000, 720000, 10800000, 700000, [[("Automation and AI: two complementary types of opportunity", True)]], size=26, color=PLUM)
 pw = 5350000; py = 1700000; ph = 3350000
 for k, (head, tag, col, line1, pts, ex) in enumerate([
-        ("AUTOMATION", "Do it the same way, every time", TEAL, "Rules-based, repeatable, structured work",
+        ("AUTOMATION", "Consistent, repeatable execution", TEAL, "Rules-based, repeatable, structured work",
          ["Hand-offs between systems and teams", "Re-keying, reconciliations, recurring reports", "Routine approvals and checks"],
          "e.g. order-to-activation steps, billing reconciliations, ticket routing"),
-        ("AI", "Understand, predict, generate", VIO, "Judgement, patterns, language and large volumes of data",
+        ("AI", "Insight, prediction, generation", VIO, "Judgement, patterns, language and large volumes of data",
          ["Reading and summarising documents or conversations", "Predicting demand, churn, faults or fraud", "Assisting customers and staff in natural language"],
          "e.g. customer-service assistants, anomaly detection, forecasting")]):
     x = 700000 + k * (pw + 400000)
@@ -148,13 +148,13 @@ mid = 700000 + pw + 200000
 shp(s, MSO_SHAPE.OVAL, mid - 330000, py + ph // 2 - 330000, 660000, 660000, GOLD)
 txt(s, mid - 330000, py + ph // 2 - 330000, 660000, 660000, [[("+", True)]], size=34, color=NIGHT, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 shp(s, RR, 700000, 5250000, 10800000, 560000, PLUM).adjustments[0] = 0.3
-txt(s, 900000, 5250000, 10400000, 560000, [[("Often best together: ", True), ("AI understands the request or the data - automation carries out the steps.", False)]], size=14, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+txt(s, 900000, 5250000, 10400000, 560000, [[("Often most effective together: ", True), ("AI understands the request or the data - automation carries out the steps.", False)]], size=14, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 footer(s); add(s)
 
 # ============================================================ 4 three lenses (venn)
 s = blank(WHITE)
-txt(s, 700000, 420000, 9000000, 300000, [[("HOW TO BRAINSTORM", True)]], size=12, color=TEAL)
-txt(s, 700000, 720000, 10800000, 700000, [[("Three lenses to spot where AI and automation fit", True)]], size=28, color=PLUM)
+txt(s, 700000, 420000, 9000000, 300000, [[("IDENTIFYING OPPORTUNITIES", True)]], size=12, color=TEAL)
+txt(s, 700000, 720000, 10800000, 700000, [[("Three lenses for identifying opportunities", True)]], size=28, color=PLUM)
 cx, cy, r = 3000000, 3750000, 1250000
 for (dx, dy), col in zip([(0, -720000), (-780000, 560000), (780000, 560000)], LENS_COL):
     shp(s, MSO_SHAPE.OVAL, cx + dx - r, cy + dy - r, 2 * r, 2 * r, col, 58)
@@ -177,8 +177,8 @@ footer(s); add(s)
 # ============================================================ 5 the ten questions at a glance
 s = blank(NIGHT)
 shp(s, MSO_SHAPE.OVAL, 8800000, -2400000, 5600000, 5600000, VIO, 20); shp(s, MSO_SHAPE.OVAL, -1800000, 4600000, 4200000, 4200000, TEAL, 14)
-txt(s, 700000, 420000, 9000000, 300000, [[("THE CONVERSATION", True)]], size=12, color=TEAL)
-txt(s, 700000, 720000, 10800000, 700000, [[("Ten questions, one thread", True)]], size=30, color=WHITE)
+txt(s, 700000, 420000, 9000000, 300000, [[("DISCUSSION FRAMEWORK", True)]], size=12, color=TEAL)
+txt(s, 700000, 720000, 10800000, 700000, [[("Ten discussion questions", True)]], size=30, color=WHITE)
 tw_, th_ = 2050000, 1900000; gx = 150000
 SIGCOL = {"AI + AUTOMATION": VIO, "AUTOMATION": TEAL, "AI": GOLD, "CURRENT STATE": GT, "READINESS": CORAL, "PRIORITY": CORAL}
 for i, (theme, q, sig, hints) in enumerate(QUESTIONS):
@@ -200,7 +200,7 @@ for i, (theme, q, sig, hints) in enumerate(QUESTIONS):
     txt(s, 380000, 640000, 3200000, 1600000, [[(f"{i + 1:02d}", True)]], size=96, color=WHITE)
     txt(s, 420000, 2250000, 3000000, 300000, f"of {n}", size=12, color=LAV)
     pill(s, 420000, 2850000, 2500000, 360000, theme.upper(), TEAL, size=10.5)
-    txt(s, 420000, 3520000, 3000000, 260000, [[("LISTEN FOR", True)]], size=9, color=LAV)
+    txt(s, 420000, 3520000, 3000000, 260000, [[("POINTS TO", True)]], size=9, color=LAV)
     pill(s, 420000, 3800000, 2500000, 320000, sig, SIGCOL.get(sig, VIO), color=NIGHT if sig == "AI" else WHITE, size=9.5)
     for k in range(n):
         d = 190000 if k == i else 110000
@@ -209,7 +209,7 @@ for i, (theme, q, sig, hints) in enumerate(QUESTIONS):
     txt(s, x0, 480000, w0, 280000, [[("THE QUESTION", True)]], size=11, color=TEAL)
     qs = 28 if len(q) < 110 else (25 if len(q) < 135 else (22 if len(q) < 175 else 20))
     txt(s, x0, 780000, w0, 1950000, [[(q, True)]], size=qs, color=PLUM)
-    txt(s, x0, 2850000, w0, 280000, [[("WHILE THEY ANSWER, THINK ABOUT", True)]], size=10, color=GREY)
+    txt(s, x0, 2850000, w0, 280000, [[("AREAS TO EXPLORE IN THE DISCUSSION", True)]], size=10, color=GREY)
     for k, ((name, _), col) in enumerate(zip(LENSES, LENS_COL)):
         y = 3200000 + k * 900000
         shp(s, RR, x0, y, w0, 800000, WHITE, line=LAV).adjustments[0] = 0.12
@@ -222,7 +222,7 @@ for i, (theme, q, sig, hints) in enumerate(QUESTIONS):
 # ============================================================ 16 after the session
 s = blank(WHITE)
 txt(s, 700000, 420000, 9000000, 300000, [[("AFTER TODAY", True)]], size=12, color=TEAL)
-txt(s, 700000, 720000, 10800000, 700000, [[("From conversation to a shortlist of opportunities", True)]], size=28, color=PLUM)
+txt(s, 700000, 720000, 10800000, 700000, [[("From discussion to prioritised opportunities", True)]], size=28, color=PLUM)
 steps = [("1", "Capture", "We write up what we heard, grouped by repetitive, time and resource.", TEAL, "ic_docs"),
          ("2", "Map", "Opportunities are placed on an AI and automation opportunity map by process and function.", VIO, "ic_search"),
          ("3", "Prioritise", "Each idea is weighed on value, feasibility, data readiness and risk.", GT, "ic_target"),
