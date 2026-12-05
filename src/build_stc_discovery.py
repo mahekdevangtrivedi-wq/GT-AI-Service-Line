@@ -69,8 +69,8 @@ def footer(s, dark=False):
         lg = [sh for sh in dc.S_CONTENT.shapes if sh.name == "Picture 6"][0]
         shp(s, RR, lg.left - 90000, lg.top - 50000, lg.width + 180000, lg.height + 100000, WHITE).adjustments[0] = 0.3
     dc.clone_shapes(dc.S_CONTENT, s, names={"Copyright", "Straight Connector 4", "Slide Number Placeholder 1", "Picture 6"})
-    cp = find(s, "Grant Thornton Bahrain")
-    if cp: set_text(cp, "\u00a9 2026 Grant Thornton Bahrain. All rights reserved")
+    cps = [sh for sh in s.shapes if sh.name == "Copyright"]
+    if cps: set_text(cps[-1], "\u00a9 2026 Grant Thornton Bahrain. All rights reserved")
     if dark:
         for sh in s.shapes:
             if sh.has_text_frame and sh.name in ("Copyright", "Slide Number Placeholder 1"):
@@ -78,11 +78,28 @@ def footer(s, dark=False):
                     for r_ in p_.runs: r_.font.color.rgb = WHITE
 
 
-# ============================================================ 1 cover (from the proposal deck)
-cov = duplicate(dc.S_COVER)
-set_text(find(cov, "AI Readiness"), "AI & Automation\nDiscovery Session")
-set_text(find(cov, "Proposal"), "STC Bahrain  |  Grant Thornton")
-add(cov)
+# ============================================================ 1 cover (custom)
+s = blank(NIGHT)
+shp(s, MSO_SHAPE.OVAL, 6400000, -1600000, 7600000, 7600000, VIO, 20); shp(s, MSO_SHAPE.OVAL, -1800000, 4200000, 4600000, 4600000, TEAL, 14)
+for k in range(1, 4):   # orbit rings
+    d = 2600000 + k * 1250000
+    ring = shp(s, MSO_SHAPE.OVAL, 8700000 - d // 2, 3250000 - d // 2, d, d, None, line=LAV); alpha_line = ring.line; alpha_line.width = Pt(0.75)
+cx, cy, r = 8700000, 3250000, 1150000
+for (dx, dy), col in zip([(0, -640000), (-700000, 500000), (700000, 500000)], LENS_COL):
+    shp(s, MSO_SHAPE.OVAL, cx + dx - r, cy + dy - r, 2 * r, 2 * r, col, 62)
+for (dx, dy), (name, _) in zip([(0, -1030000), (-1180000, 800000), (1180000, 800000)], LENSES):
+    txt(s, cx + dx - 700000, cy + dy - 160000, 1400000, 320000, [[(name.upper(), True)]], size=11, color=WHITE, align=PP_ALIGN.CENTER)
+shp(s, MSO_SHAPE.OVAL, cx - 190000, cy + 20000 - 190000, 380000, 380000, GOLD)
+for ang, dist, dd, col in [(-35, 2150000, 150000, TEAL), (60, 2350000, 110000, GOLD), (150, 2200000, 130000, CORAL), (215, 2500000, 100000, LAV)]:
+    shp(s, MSO_SHAPE.OVAL, int(cx + dist * math.cos(math.radians(ang))) - dd // 2, int(cy + dist * math.sin(math.radians(ang))) - dd // 2, dd, dd, col)
+shp(s, MSO_SHAPE.RECTANGLE, 700000, 1300000, 80000, 2500000, TEAL)
+txt(s, 950000, 1250000, 5600000, 320000, [[("DISCOVERY SESSION", True)]], size=13, color=TEAL)
+txt(s, 950000, 1620000, 6000000, 1800000, [[("AI & Automation", True)], [("at STC Bahrain", True)]], size=44, color=WHITE, spacing=0)
+txt(s, 950000, 3480000, 4700000, 800000, "A conversation about where AI and automation could fit into how you work.", size=16, color=LAV)
+for k, (nm, _) in enumerate(LENSES):
+    pill(s, 950000 + k * 1500000, 4450000, 1380000, 380000, nm, LENS_COL[k] if k else VIO, size=11)
+txt(s, 950000, 5350000, 6000000, 320000, [[("Grant Thornton Bahrain", True)], [("AI Governance, Risk & Compliance", False)]], size=12, color=LAV, spacing=1)
+footer(s, True); add(s)
 
 # ============================================================ 2 purpose
 s = blank(NIGHT)

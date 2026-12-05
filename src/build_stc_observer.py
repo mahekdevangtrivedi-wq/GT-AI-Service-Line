@@ -73,19 +73,8 @@ def small_line(text):
 
 add(para_from(T_HDR, ["AI & Automation Discovery Session  ·  STC Bahrain"]))
 add(para_from(T_TITLE, ["Observer Question Sheet"]))
-add(para_from(T_INSTR, ["Record your observations under each question. Tick what you hear: repetitive, time or resource, and whether it points to automation, AI or both."]))
-for part, name, sub, idx in PARTS:
-    add(para_from(T_SEC, [f"{part}  ·  {name}"]))
-    add(para_from(T_SUB, [sub]))
-    for i in idx:
-        theme, q, sig, hints = QUESTIONS[i]
-        add(para_from(T_Q, [f"{i + 1}.", f"  {q}"]))
-        add(small_line("Listen for:   ☐ Repetitive    ☐ Time    ☐ Resource      |      Points to:   ☐ Automation    ☐ AI"))
-        add(box(3.5)); add(spacer())
-add(para_from(T_SEC, ["Observer summary"]))
-add(para_from(T_SUB, ["Complete straight after the session"]))
-for k, t in enumerate(["Most promising processes or areas heard (note the lens: repetitive, time, resource)", "Blockers, concerns or sensitivities raised", "Agreed next steps and owners"]):
-    add(para_from(T_Q, [f"{k + 1}.", f"  {t}"]))
+for i, (theme, q, sig, hints) in enumerate(QUESTIONS):
+    add(para_from(T_Q, [f"{i + 1}.", f"  {q}"]))
     add(box(3.5)); add(spacer())
 # footer: drop the version text
 for sec in d.sections:
