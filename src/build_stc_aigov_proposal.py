@@ -15,7 +15,20 @@ from pptx.oxml.ns import qn
 from PIL import Image, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import deck_common as dc
-from deck_common import txt, box, table, RGBColor
+from deck_common import box, table, RGBColor
+
+
+def txt(slide, x, y, w, h, paras, size=11, color=None, bold=False, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP, bullet=False, spacing=2):
+    """Text box; bullet=True uses real paragraph bullets with a hanging indent (no typed bullet characters)."""
+    tb = dc.txt(slide, x, y, w, h, paras, size=size, color=color if color is not None else dc.BLACK, bold=bold, align=align, anchor=anchor, bullet=False, spacing=spacing)
+    if bullet:
+        for para in tb.text_frame.paragraphs:
+            pPr = para._p.get_or_add_pPr()
+            pPr.set("marL", "171450"); pPr.set("indent", "-171450")
+            for tag, attrs in (("a:buFont", {"typeface": "Arial"}), ("a:buChar", {"char": "\u2022"})):
+                el = etree.SubElement(pPr, qn(tag))
+                for k, v in attrs.items(): el.set(k, v)
+    return tb
 
 KAT, PNGDIR, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
@@ -318,11 +331,10 @@ for hd_, items in ASM:
     shp(s, MSO_SHAPE.RIGHT_ARROW, L + 150000, y + 50000, 150000, 140000, TEAL)
     txt(s, L + 380000, y, CW - 600000, 250000, [[(hd_, True)]], size=12, color=GT)
     y += 280000
-    for it in items:
-        nl = 1 + len(it) // 150
-        txt(s, L + 380000, y, CW - 640000, 200000 * nl + 40000, [[("•  " + it, False)]], size=10.5, color=INK)
-        y += 190000 * nl + 55000
-    y += 130000
+    lines = sum(1 + len(it) // 165 for it in items)
+    hh = lines * 150000 + len(items) * 50000
+    txt(s, L + 380000, y, CW - 640000, hh, [[(it, False)] for it in items], size=10.5, color=INK, bullet=True, spacing=4)
+    y += hh + 170000
 shp(s, MSO_SHAPE.RIGHT_ARROW, L + 150000, y + 50000, 150000, 140000, TEAL)
 txt(s, L + 380000, y, CW - 600000, 250000, [[("All deliverables will be submitted in English.", True)]], size=12, color=GT)
 
