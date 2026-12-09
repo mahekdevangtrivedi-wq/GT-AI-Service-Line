@@ -34,15 +34,8 @@ KAT, PNGDIR, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets")
 prs = Presentation(KAT); dc.prs = prs
 SRC = list(prs.slides)
-_bg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "cover_bg.jpg"), "rb").read()
-for _sh in SRC[0].slide_layout.shapes:      # cover and divider layouts share one skyline image: replace it with the abstract background
-    if _sh.name == "Picture 3": prs.part.package  # noqa
-    if _sh.name == "Picture 3": _sh.part.related_part(_sh._element.blipFill.blip.rEmbed)._blob = _bg
 LAYOUT = {"Blank Slide - Heading": SRC[8].slide_layout, "1_Separator Slide": SRC[3].slide_layout}   # layout names are not unique in the template
 SW, SH = prs.slide_width, prs.slide_height
-for _sh in SRC[3].slide_layout.shapes:
-    if _sh.name == "Rectangle 12":
-        for _a in _sh._element.spPr.iter(qn("a:alpha")): _a.set("val", "30000")
 
 L, R = 411480, 11777472; CW = R - L
 
