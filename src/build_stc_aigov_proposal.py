@@ -214,32 +214,101 @@ ORDER.append(s)
 
 # ====================================================================== EXECUTIVE SUMMARY
 sep("Executive\nSummary")
-s = head("Executive Summary", "(1/2)")
-shp(s, RR, L, 1330000, CW, 800000, PLUM, r=0.1)
-icon(s, "ic_org", L + 150000, 1470000, 520000, fill=TEAL)
-txt(s, L + 820000, 1330000, CW - 1000000, 800000, [[("STC Bahrain (stc BH) is a telecommunications operator in the Kingdom of Bahrain, regulated by the Telecommunications Regulatory Authority (TRA). It serves consumer, business and wholesale customers through a broad landscape of customer, network, billing and enterprise systems, many of which process personal data.", True)]], size=11, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-box(s, L, 2230000, 3300000, 270000, fill=LAV, shape=RR, radius=0.5, text="Sectors and departments in scope", size=10.5, bold=True, color=PLUM)
-SECT = [("Consumer", TEAL, ["Consumer Marketing", "Consumer Sales", "Customer Service", "Emerging Services (stc Pay)"]),
-        ("Business", VIO, ["Business Operations"]),
-        ("Technology", GT, ["Technology Operations", "Network", "Information Technology & Digital"]),
-        ("Wholesale", CORAL, ["Wholesale Marketing & Sales", "Wholesale Operations"]),
-        ("Strategy & Governance", PLUM, ["Legal & Regulatory Affairs", "Corporate Governance & Compliance", "Quality & Risk Management"]),
-        ("Finance", TEAL, ["Finance Operations", "Finance Risk Management", "Procurement"]),
-        ("Human Resources", VIO, ["Human Resources Services", "HR Excellence"])]
-sw4 = (CW - 3 * 110000) // 4
-for i, (nm, col, deps) in enumerate(SECT):
-    x = L + (i % 4) * (sw4 + 110000); y = 2600000 + (i // 4) * 1700000
-    strip(s, x, y, sw4, 320000, nm, col, size=11.5)
-    shp(s, RECT, x, y + 320000, sw4, 1250000, MIST)
-    txt(s, x + 70000, y + 380000, sw4 - 140000, 1180000, deps, size=10.5, bullet=True, spacing=4, color=INK)
-x = L + 3 * (sw4 + 110000); y = 2600000 + 1700000
-_st = strip(s, x, y, sw4, 320000, "Existing data governance foundation", GOLD, size=10)
-for r_ in _st.text_frame.paragraphs[0].runs: r_.font.color.rgb = INK
-shp(s, RECT, x, y + 320000, sw4, 1250000, GREYBG)
-txt(s, x + 70000, y + 370000, sw4 - 140000, 1200000, ["Data Governance Policy (July 2024)", "Data Governance Steering Committee", "Data owner, steward, custodian and quality analyst roles", "Data inventory of 30+ systems across the sectors"], size=9.5, bullet=True, spacing=3, color=INK)
-txt(s, L, 5980000, CW, 330000, [[("Based on STC Bahrain's data inventory and data governance documents. Sectors, departments and stakeholders are confirmed with STC Bahrain at mobilisation; Corporate Governance & Compliance, Quality & Risk Management, Data Engineering and Cyber Security authored the current Data Governance Policy.", False)]], size=9, color=GREY)
+s = head("Executive Summary", "(1/3)")
+shp(s, RR, L, 1300000, CW, 780000, GT, r=0.12)
+icon(s, "ic_org", L + 150000, 1425000, 530000, fill=TEAL)
+txt(s, L + 850000, 1300000, CW - 1050000, 780000, [[("STC Bahrain (stc BH) is a telecommunications operator in the Kingdom of Bahrain, regulated by the Telecommunications Regulatory Authority (TRA). This engagement will assess its existing AI-related controls and oversight, develop an AI governance framework aligned with international standards and regulatory expectations, and define the governance structures, roles and oversight for AI initiatives and solutions.", True)]], size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
-s = head("Executive Summary", "(2/2)")
+
+def panel(x, y, w, h, title, tw=None):
+    shp(s, RECT, x, y, w, h, GT)
+    box(s, x + 70000, y + 60000, tw if tw else w - 140000, 270000, fill=LAV, text=title, size=10.5, bold=True, color=INK)
+
+
+y1, h1 = 2160000, 2450000
+wA, wB = 2350000, 1700000; wC = CW - wA - wB - 2 * 80000
+xA, xB, xC = L, L + wA + 80000, L + wA + wB + 160000
+panel(xA, y1, wA, h1, "Organisation")
+icon(s, "ic_org", xA + 200000, y1 + 520000, 560000, fill=TEAL)
+txt(s, xA + 850000, y1 + 480000, wA - 900000, 700000, [[("HQ", True)], [("Kingdom of Bahrain", False)]], size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE, spacing=0)
+txt(s, xA + 80000, y1 + 1250000, wA - 160000, 1150000, ["Led by the CEO, with the CEO Office and ten functional units", "Board committees: Audit; Executive; Nomination, Remuneration and Governance"], size=9.5, bullet=True, spacing=4, color=WHITE)
+panel(xB, y1, wB, h1, "Footprint")
+for k, (v, l_) in enumerate([("10", "Functional units"), ("30+", "Systems in the data inventory")]):
+    yy = y1 + 470000 + k * 980000
+    txt(s, xB, yy, wB, 520000, [[(v, True)]], size=28, color=WHITE, align=PP_ALIGN.CENTER)
+    txt(s, xB + 50000, yy + 520000, wB - 100000, 300000, l_, size=9.5, color=WHITE, align=PP_ALIGN.CENTER)
+    if k == 0: shp(s, RECT, xB + 300000, yy + 900000, wB - 600000, 12000, LAV)
+panel(xC, y1, wC, h1, "Functional Units and Departments in Scope", tw=4300000)
+UN = [("Strategy & Regulatory", "Legal & Regulatory Affairs; Strategy Planning & Management; Corporate CEX Performance"),
+      ("Consumer", "Consumer Sales; Consumer Products & Marketing; Consumer Growth & Planning; InsurTech"),
+      ("Business & Wholesale", "Business Solutions; Business Sales; Business & Wholesale Operations; Business & Wholesale Growth & Planning; Carrier & Wholesale"),
+      ("Digital & CEX", "Digital & Experience; Marcom & Branding; Customer Care"),
+      ("Technology", "Information Technology; Network; Technology Planning & Performance; Cyber Security"),
+      ("Human Resources", "HR Excellence; HR Services; Facility Management"),
+      ("Finance", "Business Finance; Finance Operations; Procurement; Business Assurance"),
+      ("Government Affairs", "PR & ESG; Government Relations & VIP Services"),
+      ("Governance, Risk & Compliance", "Corporate Governance & Compliance; Quality & Risk Management"),
+      ("Internal Audit", "Finance & Operations Audit; Technology Audit")]
+colw = (wC - 3 * 80000) // 2
+for c_, (a_, b_) in enumerate([(0, 4), (4, 10)]):
+    paras = []
+    for n_ in range(a_, b_):
+        paras.append([(f"{n_ + 1}. {UN[n_][0]}", True)]); paras.append([(UN[n_][1], False)])
+    txt(s, xC + 80000 + c_ * (colw + 80000), y1 + 400000, colw, h1 - 440000, paras, size=8.5, color=WHITE, spacing=1)
+y2, h2 = y1 + h1 + 80000, 1330000
+wD = 4500000; wE = CW - wD - 80000; xE = L + wD + 80000
+panel(L, y2, wD, h2, "Existing Governance Foundation", tw=3500000)
+for k, (ic_, t_) in enumerate([("ic_docs", "Data Governance Policy (July 2024) and Steering Committee"), ("ic_data", "Data owner, steward, custodian and quality analyst roles")]):
+    yy = y2 + 420000 + k * 450000
+    icon(s, ic_, L + 120000, yy, 380000, fill=TEAL)
+    txt(s, L + 600000, yy - 20000, wD - 700000, 420000, [[(t_, True)]], size=9.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+panel(xE, y2, wE, h2, "Key Considerations", tw=3000000)
+kc = ["AI is entering customer care, network operations, fraud and revenue assurance, and vendor platforms",
+      "Personal data in customer, billing and network systems brings PDPL and TRA requirements into AI use",
+      "ISO/IEC 42001, the NIST AI RMF and the EU AI Act are shaping practice",
+      "The existing Data Governance Policy, Steering Committee and data roles can be extended to AI",
+      "The framework must be risk-tiered, proportionate and operable by the business units",
+      "About two months, three workstreams, six deliverables and four stage gates"]
+kw = (wE - 240000) // 2
+txt(s, xE + 80000, y2 + 400000, kw, h2 - 430000, kc[:3], size=8.5, bullet=True, spacing=2, color=WHITE)
+txt(s, xE + 160000 + kw, y2 + 400000, kw, h2 - 430000, kc[3:], size=8.5, bullet=True, spacing=2, color=WHITE)
+shp(s, RECT, L, y2 + h2 + 70000, CW, 400000, GT)
+txt(s, L + 80000, y2 + h2 + 70000, CW - 160000, 400000, [[("*The scope outlined above reflects our current understanding based on STC Bahrain's functional structure (2026), data inventory and data governance documents. Any additional requirements or clarifications will be assessed and agreed during mobilisation.", False)]], size=9, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+for sh_ in list(s.shapes)[-1:]: pass
+
+
+s = head("Executive Summary", "(2/3)")
+shp(s, RR, L, 1330000, CW, 700000, PLUM, r=0.1)
+icon(s, "ic_org", L + 150000, 1425000, 510000, fill=TEAL)
+txt(s, L + 820000, 1330000, CW - 1000000, 700000, [[("STC Bahrain (stc BH) is a telecommunications operator in the Kingdom of Bahrain, regulated by the Telecommunications Regulatory Authority (TRA). Led by the CEO, it is organised into ten functional units plus the CEO Office. Its customer, network, billing and enterprise systems serve consumer, business and wholesale customers, and many process personal data.", True)]], size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+box(s, L, 2110000, 4300000, 250000, fill=LAV, shape=RR, radius=0.5, text="Functional units and departments in scope", size=10.5, bold=True, color=PLUM)
+SECT = [("Strategy & Regulatory", PLUM, ["Legal & Regulatory Affairs", "Strategy Planning & Management", "Corporate CEX Performance"]),
+        ("Consumer", TEAL, ["Consumer Sales", "Consumer Products & Marketing", "Consumer Growth & Planning", "InsurTech"]),
+        ("Business & Wholesale", VIO, ["Business Solutions", "Business Sales", "Business & Wholesale Operations", "Business & Wholesale Growth & Planning", "Carrier & Wholesale"]),
+        ("Digital & CEX", CORAL, ["Digital & Experience", "Marcom & Branding", "Customer Care"]),
+        ("Technology", GT, ["Information Technology", "Network", "Technology Planning & Performance", "Cyber Security"]),
+        ("Human Resources", VIO, ["HR Excellence", "HR Services", "Facility Management"]),
+        ("Finance", TEAL, ["Business Finance", "Finance Operations", "Procurement", "Business Assurance"]),
+        ("Government Affairs", CORAL, ["PR & ESG", "Government Relations & VIP Services"]),
+        ("Governance, Risk & Compliance", PLUM, ["Corporate Governance & Compliance", "Quality & Risk Management"]),
+        ("Internal Audit", GT, ["Finance & Operations Audit", "Technology Audit"])]
+sw5_ = (CW - 4 * 90000) // 5
+for i, (nm, col, deps) in enumerate(SECT):
+    x = L + (i % 5) * (sw5_ + 90000); y = 2420000 + (i // 5) * 1560000
+    strip(s, x, y, sw5_, 300000, nm, col, size=10)
+    shp(s, RECT, x, y + 300000, sw5_, 1200000, MIST)
+    txt(s, x + 50000, y + 345000, sw5_ - 100000, 1150000, deps, size=9.5, bullet=True, spacing=3, color=INK)
+hw2 = (CW - 100000) // 2
+strip(s, L, 5600000, hw2, 250000, "Board committees", GOLD, size=10).text_frame.paragraphs[0].runs[0].font.color.rgb = INK
+shp(s, RECT, L, 5850000, hw2, 340000, GREYBG)
+txt(s, L + 60000, 5850000, hw2 - 120000, 340000, "Audit Committee; Executive Committee; Nomination, Remuneration and Governance Committee", size=9, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+strip(s, L + hw2 + 100000, 5600000, hw2, 250000, "Existing data governance foundation", GOLD, size=10).text_frame.paragraphs[0].runs[0].font.color.rgb = INK
+shp(s, RECT, L + hw2 + 100000, 5850000, hw2, 340000, GREYBG)
+txt(s, L + hw2 + 160000, 5850000, hw2 - 120000, 340000, "Data Governance Policy (July 2024), Steering Committee, data roles and a data inventory of 30+ systems", size=9, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+txt(s, L, 6215000, CW, 220000, [[("Source: STC Bahrain functional structure (2026), data inventory and data governance documents; confirmed with STC Bahrain at mobilisation.", False)]], size=8.5, color=GREY)
+
+
+s = head("Executive Summary", "(3/3)")
 cwid = (CW - 150000) // 2
 strip(s, L, 1330000, cwid, 290000, "Our understanding of STC Bahrain's needs")
 shp(s, RECT, L, 1620000, cwid, 2480000, MIST)
@@ -269,11 +338,12 @@ for i, (v, l_, d_) in enumerate(stats):
 shp(s, RR, L, 5450000, CW, 800000, PLUM, r=0.08)
 txt(s, L + 200000, 5450000, CW - 400000, 800000, [[("Our reading of the engagement: ", True), ("this is not a policy-writing exercise. STC Bahrain needs an AI governance framework that people will actually use, starting from what is already in place, with clear structures and oversight, so that AI can be adopted with confidence from day one.", False)]], size=11, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
+
 # ====================================================================== SCOPE OF WORK
 sep("Scope of Work")
 WS = [
     ("WS1:", "Current-State Assessment (Assess)", "To identify and assess STC Bahrain's existing AI-related controls, governance practices and oversight mechanisms, establish an evidence-based baseline and confirm priorities for the framework.",
-     [("ic_docs", "Review STC Bahrain's Data Governance Policy, data inventory and the privacy, risk, security and procurement policies relevant to AI"), ("ic_people", "Interview stakeholders in Strategy & Governance, Technology, Legal & Regulatory Affairs, Finance, HR and the Consumer, Business and Wholesale sectors"),
+     [("ic_docs", "Review STC Bahrain's Data Governance Policy, data inventory and the privacy, risk, security and procurement policies relevant to AI"), ("ic_people", "Interview stakeholders in Strategy & Regulatory, GRC, Technology, Digital & CEX, Finance, HR, Internal Audit and the Consumer and Business & Wholesale units"),
       ("ic_search", "Discover and inventory AI systems in use or planned, including AI embedded in vendor tools"), ("ic_doccheck", "Assess controls and oversight across six domains against the target standards and score maturity"),
       ("ic_risk", "Identify gaps, risks and dependencies, ranked by impact and effort"), ("ic_check", "Confirm findings with the sponsor and agree priorities for the framework design")],
      ["D1  Current-State AI Governance Assessment Report", "D2  AI Inventory and Use-Case Baseline"]),
@@ -285,7 +355,7 @@ WS = [
     ("WS3:", "Governance Structures and Oversight (Define)", "To define governance structures, roles, responsibilities and oversight requirements for AI initiatives and solutions, so that accountability is clear from idea to retirement.",
      [("ic_org", "Review the Data Governance Steering Committee, data roles and other committees and reporting lines, building on what exists"), ("ic_layers", "Design the governance structure: committee, AI office and links to the Steering Committee, Risk, Security and Privacy"),
       ("ic_people", "Define roles and responsibilities (RACI) across the three lines for each AI activity"), ("ic_eye", "Set oversight requirements: approval authority by tier, reporting cadence, KRIs and escalation"),
-      ("ic_docs", "Draft committee charters and the reporting and escalation model with KRIs"), ("ic_bulb", "Walk through with sector and department owners and confirm how the structure will operate day to day")],
+      ("ic_docs", "Draft committee charters and the reporting and escalation model with KRIs"), ("ic_bulb", "Walk through with unit and department owners and confirm how the structure will operate day to day")],
      ["D4  Governance Structure and Roles, Responsibilities (RACI)", "D6  Reporting and Escalation Model with KRIs"]),
 ]
 for k, (tagw, name, obj, acts, dels) in enumerate(WS):
@@ -316,8 +386,8 @@ shp(s, RECT, L + 45000, 1375000, CW - 90000, 4860000, None, line=VIO)
 ASM = [("Scope assumptions", [
     "The engagement scope is limited to STC Bahrain; Group-level policies are considered where they apply but are not redesigned.",
     "The framework applies to AI developed, procured or embedded in tools used by STC Bahrain, and builds on the existing Data Governance Policy, Steering Committee and data roles.",
-    "The assessment is based on documents, interviews and walkthroughs with the sector and department stakeholders identified in the Executive Summary; it is not a technical audit or testing of individual AI systems.",
-    "STC Bahrain will nominate an executive sponsor and a day-to-day coordinator (Corporate Governance & Compliance or Quality & Risk Management) and make stakeholders available in the first two weeks.",
+    "The assessment is based on documents, interviews and walkthroughs with the unit and department stakeholders identified in the Executive Summary; it is not a technical audit or testing of individual AI systems.",
+    "STC Bahrain will nominate an executive sponsor and a day-to-day coordinator (GRC: Corporate Governance & Compliance or Quality & Risk Management) and make stakeholders available in the first two weeks.",
     "STC Bahrain will share its policies, the data inventory, known AI use cases and vendor platforms with AI features, and provide review comments within about five working days.",
     "Each key deliverable goes through two to three review cycles; final approval rests with STC Bahrain's delegation of authority.",
     "Workshops and interviews are held on site in Bahrain where practical, with limited remote support.",
@@ -365,7 +435,7 @@ for i, (h_, sub_, col, pts) in enumerate(pan):
     shp(s, RECT, x, 3460000, cw3, 1380000, MIST)
     txt(s, x + 70000, 3500000, cw3 - 140000, 1320000, pts, size=9.5, bullet=True, spacing=3, color=INK)
 txt(s, L, 4930000, CW, 260000, [[("Running across all phases", True)]], size=11, color=PLUM)
-runs = [("Governance & PMO", "Weekly check-ins, steering checkpoints, four stage gates and quality review by Partner and Director", PLUM), ("Stakeholder collaboration", "Corporate Governance & Compliance, Quality & Risk, Legal & Regulatory, Cyber Security, IT & Digital and the business sectors co-author drafts", TEAL),
+runs = [("Governance & PMO", "Weekly check-ins, steering checkpoints, four stage gates and quality review by Partner and Director", PLUM), ("Stakeholder collaboration", "GRC, Legal & Regulatory Affairs, Cyber Security, Information Technology and the business units co-author drafts", TEAL),
         ("Standards & quality", "Requirements traced to standards; two to three review cycles per key deliverable", VIO), ("Capability transfer", "Co-delivery with STC Bahrain teams so the framework is owned from day one", CORAL)]
 rw = (CW - 3 * 90000) // 4
 for i, (h_, d_, col) in enumerate(runs):
@@ -402,14 +472,14 @@ def method(title, tag, stages, panels, outputs, foot=None, panel_h=1950000):
 method("Current-State Assessment Methodology", "(WS1)",
        ["Document review", "Stakeholder interviews", "AI discovery", "Maturity assessment", "Gap analysis", "Findings and plan"],
        [("What we review", ["Data Governance Policy and Framework (July 2024), data roles and responsibilities, and the data inventory", "Privacy, risk, security and procurement policies relevant to AI", "Existing committees, charters and delegated authorities", "Project, architecture and vendor records for AI systems"]),
-        ("Who we engage", ["Executive sponsor and Data Governance Steering Committee members", "Strategy & Governance: Corporate Governance & Compliance, Quality & Risk, Legal & Regulatory Affairs", "Technology: IT & Digital, Technology Operations, Network, Data Engineering, Cyber Security", "Consumer, Business and Wholesale sectors; Finance (incl. Procurement) and HR"]),
+        ("Who we engage", ["Executive sponsor, CEO Office and Data Governance Steering Committee members", "Strategy & Regulatory (Legal & Regulatory Affairs) and GRC (Corporate Governance & Compliance, Quality & Risk Management)", "Technology: Information Technology (incl. Data Engineering), Network, Technology Planning & Performance, Cyber Security", "Consumer, Business & Wholesale, Digital & CEX; Finance (incl. Procurement), HR and Internal Audit"]),
         ("How we assess", ["Six domains: governance, risk & security, training, strategy & value, data & technology, privacy & data quality", "Controls scored against ISO/IEC 42001, NIST AI RMF and PDPL expectations", "Gaps ranked by risk, effort and dependency", "Findings validated with the sponsor before the baseline is final"])],
        [("Current-state AI governance assessment report", "Maturity by domain (current versus target), gaps ranked by impact and effort, quick wins and priority recommendations, with evidence references", "D1"), ("AI inventory and use-case baseline", "Register of AI in use or planned, including AI in vendor tools, with owner, data and vendor details", "D2")], foot="Evidence-based: every finding is tied to a document, an interview or an observed control, not an opinion.")
 
 method("AI Governance Framework Methodology", "(WS2)",
        ["Requirements baseline", "Principles and architecture", "Risk tiering", "Control requirements", "Policy suite", "Pilot and refine"],
        [("What we build on", ["ISO/IEC 42001 and 23894; NIST AI RMF", "Bahrain PDPL and ISO/IEC 27701", "EU AI Act for cross-border or EU-linked activity", "STC Bahrain's Data Governance Policy and findings from WS1"]),
-        ("How we co-design", ["Working sessions with Corporate Governance & Compliance, Quality & Risk, Legal & Regulatory Affairs, Cyber Security, IT & Digital and the business sectors", "Principles and architecture agreed with the sponsor before drafting", "Pilot on real use cases before approval"]),
+        ("How we co-design", ["Working sessions with GRC, Legal & Regulatory Affairs, Cyber Security, Information Technology and the business units", "Principles and architecture agreed with the sponsor before drafting", "Pilot on real use cases before approval"]),
         ("How the framework is built", ["Principles: why and what we commit to", "Policy and standards: what must be true", "Procedures and tools: how to do it (intake, assessment, approval, monitoring)", "Templates: forms, registers and checklists teams actually use"])],
        [("AI governance framework", "Principles, components and how they fit together, mapped to standards", "D3"), ("Policy, principles and acceptable use", "Board-level mandate, responsible-AI principles and staff dos and don'ts", "D3.1"),
         ("Control requirements and alignment map", "Controls by tier traced to ISO/IEC 42001, NIST AI RMF, EU AI Act and PDPL", "D3.2"), ("Risk tiering and impact assessment methodology", "Tier criteria, scoring, impact and privacy assessment templates", "D5"),
@@ -418,7 +488,7 @@ method("AI Governance Framework Methodology", "(WS2)",
 method("Governance Structures and Oversight Methodology", "(WS3)",
        ["Review existing", "Design structure", "Roles and RACI", "Oversight requirements", "Reporting model", "Validate with owners"],
        [("What we review", ["Data Governance Steering Committee, its charter and the data roles (owner, steward, custodian, quality analyst)", "Risk, compliance, privacy and audit reporting lines", "Existing escalation routes and management information", "Group governance requirements that apply to STC Bahrain"]),
-        ("Who we engage", ["Executive sponsor and Steering Committee members", "Corporate Governance & Compliance, Quality & Risk, Legal & Regulatory Affairs, Cyber Security, IT & Digital", "Sector and department owners of current and planned AI use cases", "Internal Audit for the assurance model"]),
+        ("Who we engage", ["Executive sponsor, CEO Office and Steering Committee members", "GRC, Legal & Regulatory Affairs, Cyber Security and Information Technology", "Unit and department owners of current and planned AI use cases (Consumer, Business & Wholesale, Digital & CEX, Technology, Finance, HR)", "Internal Audit (Finance & Operations Audit, Technology Audit) for the assurance model; Audit and Executive Committees for oversight lines"]),
         ("How we define", ["Structure sized to STC Bahrain: committee, AI office or centre of excellence, links to the Steering Committee and Group", "RACI across the three lines for each AI activity", "Approval authority and review cadence by risk tier", "KRIs, thresholds and escalation triggers"])],
        [("Governance structure and roles, responsibilities (RACI)", "Operating structure, committee charters, roles and decision rights, and approval and oversight requirements by risk tier", "D4"),
         ("Reporting and escalation model with KRIs", "KRIs, thresholds, dashboard design and escalation routes to the committee and ExCo", "D6")], foot="Structures build on the existing Steering Committee and delegated authorities rather than duplicating them; roles are defined for each AI activity.")
@@ -426,13 +496,13 @@ method("Governance Structures and Oversight Methodology", "(WS3)",
 # ---------------------------------------------------------------- stakeholder model
 s = head("Stakeholder Engagement Model", sub="Core engagement is on site in Bahrain, with limited remote support where practical. Indicative programme; the final stakeholder list is confirmed at mobilisation.")
 rows = [["Stakeholder group", "Role in the engagement", "How we engage", "Indicative sessions"],
-        ["Executive sponsor and Data Governance Steering Committee", "Sponsor and challenge; set risk appetite; approve framework and structures", "Kick-off, steering checkpoints, approval workshop", "~4"],
-        ["Corporate Governance & Compliance; Quality & Risk Management (project leads)", "Day-to-day counterparts; co-authors of the framework", "Weekly working sessions, review of drafts", "Weekly"],
-        ["Technology: IT & Digital, Technology Operations, Network, Data Engineering, Cyber Security", "AI and system inventory, architecture, security and data controls", "Interviews, control walkthroughs", "~5-6"],
-        ["Legal & Regulatory Affairs and the Data Protection Guardian role", "PDPL and TRA requirements, contract terms, impact assessment design", "Working sessions, review of drafts", "~3-4"],
-        ["Business sectors: Consumer (Marketing, Sales, Customer Service, Emerging Services), Business, Wholesale", "Use cases, workflows, practicality of controls", "Interviews, use-case workshops and walkthroughs", "~6-8"],
-        ["Finance: Finance Operations, Finance Risk Management, Procurement", "Finance risk, third-party AI due diligence and terms", "Interviews, review of templates", "~2"],
-        ["HR (HR Services, HR Excellence) and Internal Audit", "Training and acceptable use; assurance model", "Interviews, review sessions", "~2"]]
+        ["Executive sponsor, CEO Office and Data Governance Steering Committee", "Sponsor and challenge; set risk appetite; approve framework and structures", "Kick-off, steering checkpoints, approval workshop", "~4"],
+        ["GRC: Corporate Governance & Compliance; Quality & Risk Management (project leads)", "Day-to-day counterparts; co-authors of the framework", "Weekly working sessions, review of drafts", "Weekly"],
+        ["Technology: Information Technology (incl. Data Engineering), Network, Technology Planning & Performance, Cyber Security", "AI and system inventory, architecture, security and data controls", "Interviews, control walkthroughs", "~5-6"],
+        ["Strategy & Regulatory: Legal & Regulatory Affairs, and the Data Protection Guardian role", "PDPL and TRA requirements, contract terms, impact assessment design", "Working sessions, review of drafts", "~3-4"],
+        ["Business units: Consumer, Business & Wholesale, Digital & CEX (incl. Customer Care)", "Use cases, workflows, practicality of controls", "Interviews, use-case workshops and walkthroughs", "~6-8"],
+        ["Finance: Business Finance, Finance Operations, Procurement, Business Assurance", "Finance risk, third-party AI due diligence and terms", "Interviews, review of templates", "~2"],
+        ["HR (HR Excellence, HR Services) and Internal Audit (Finance & Operations Audit, Technology Audit)", "Training and acceptable use; assurance model", "Interviews, review sessions", "~3"]]
 table(s, L, 1650000, CW, rows, [3.6, 3.8, 3.0, 1.1], size=9.5, rowh=500000)
 box(s, L, 5750000, CW, 520000, fill=LAV, text=[[("Our engagement principles: ", True), ("send pre-reads for every session so time is used for discussion; keep workshops short and focused; capture decisions in writing; and co-author drafts with your teams so the framework is owned from day one.", False)]], size=10, color=PLUM, align=PP_ALIGN.LEFT)
 
@@ -456,7 +526,7 @@ bars = [("Mobilise\nWeek 1", TEAL, 0, 1, 0), ("Design: Framework · WS2\nWeeks 4
 for nm, col, st, du, row in bars:
     box(s, gx + int(st * wk) + 6000, 2350000 + row * 410000, int(du * wk) - 18000, 380000, fill=col, shape=RR, radius=0.25, text=nm.split("\n"), size=9, bold=True, color=(WHITE if col != GOLD else INK))
 box(s, 402336, 3220000, 1188720, 250000, fill=TEAL, text="Stakeholders", size=9, bold=True, color=WHITE)
-box(s, gx, 3220000, R - gx + 45720, 250000, fill=RGBColor(0xCC, 0xEC, 0xEF), text="Stakeholder engagement: interviews, use-case workshops and weekly working sessions with Corporate Governance & Compliance and Quality & Risk throughout", size=9, bold=True, color=INK, align=PP_ALIGN.LEFT)
+box(s, gx, 3220000, R - gx + 45720, 250000, fill=RGBColor(0xCC, 0xEC, 0xEF), text="Stakeholder engagement: interviews, use-case workshops and weekly working sessions with GRC throughout", size=9, bold=True, color=INK, align=PP_ALIGN.LEFT)
 box(s, 402336, 3530000, 1188720, 250000, fill=PLUM, text="PMO", size=9, bold=True, color=WHITE)
 box(s, gx, 3530000, R - gx + 45720, 250000, fill=GT, text="PMO: mobilisation and kick-off (week 1), then project governance, steering and quality assurance (continuous)", size=9, bold=True, color=WHITE, align=PP_ALIGN.LEFT)
 box(s, 402336, 3860000, 1188720, 850000, fill=PLUM, text="Gates", size=10, bold=True, color=WHITE)
