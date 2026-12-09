@@ -455,30 +455,26 @@ for i, (h_, d_) in enumerate([("Start and mobilisation", "Team mobilised within 
     strip(s, x, 5520000, w_, 260000, h_, [PLUM, GT, TEAL][i], size=10)
     shp(s, RECT, x, 5780000, w_, 520000, GREYBG); txt(s, x + 60000, 5800000, w_ - 120000, 490000, d_, size=9, color=INK)
 
-# ---------------------------------------------------------------- deliverables (cards)
-s = head("Our Deliverables", sub="Six deliverables, with their components, cover the three workstreams. All are provided as editable Word, Excel and PowerPoint files and become STC Bahrain's property. Each key deliverable goes through two to three review cycles.")
-DEL = [("D1", "Current-State AI Governance Assessment Report", "WS1", "Word / PPT", [], "ic_doccheck", TEAL, [1, 3]),
-       ("D2", "AI Inventory and Use-Case Baseline", "WS1", "Excel", [], "ic_data", VIO, [4]),
-       ("D3", "AI Governance Framework (principles, components, mapping)", "WS2", "Word / PPT", [("D3.1", "AI governance policy, principles and acceptable use"), ("D3.2", "Control requirements and standards alignment map")], "ic_org", GT, [2]),
-       ("D4", "Governance Structure and Roles, Responsibilities (RACI)", "WS3", "Excel / Word", [], "ic_people", CORAL, [5]),
-       ("D5", "AI Risk Tiering and Impact Assessment Methodology", "WS2", "Word / Excel", [("D5.1", "Use-case intake, approval and monitoring procedures")], "ic_risk", GOLD, [4]),
-       ("D6", "Reporting and Escalation Model with KRIs", "WS3", "Word / PPT", [], "ic_eye", TEAL, [5])]
-dcw = (CW - 2 * 140000) // 3; dch = 2200000; DEL_REFS = []
-for i, (did, title, wsn, fmt, subs, ic, col, smp) in enumerate(DEL):
-    x = L + (i % 3) * (dcw + 140000); y = 1800000 + (i // 3) * (dch + 100000)
-    shp(s, RR, x, y, dcw, dch, WHITE, line=LAV, r=0.04); shp(s, RECT, x, y, dcw, 70000, col)
-    icon(s, ic, x + 130000, y + 200000, 520000, fill=col)
-    txt(s, x + 130000, y + 200000, 520000, 520000, [[(did, True)]], size=1, color=col)  # spacer (keeps id searchable)
-    pill(s, x + 760000, y + 220000, 640000, 280000, did, col, color=(INK if col == GOLD else WHITE), size=10.5)
-    txt(s, x + 1480000, y + 190000, dcw - 1560000, 340000, [[(wsn + "  ·  " + fmt, False)]], size=9, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
-    txt(s, x + 130000, y + 770000, dcw - 260000, 520000, [[(title, True)]], size=11.5, color=PLUM)
-    if subs:
-        for k, (sid, st) in enumerate(subs):
-            yy = y + 1180000 + k * 310000
-            shp(s, RR, x + 130000, yy, dcw - 260000, 280000, MIST, r=0.3)
-            txt(s, x + 190000, yy, dcw - 380000, 280000, [[(sid + "  ", True), (st, False)]], size=9, color=INK, anchor=MSO_ANCHOR.MIDDLE)
-    ref = txt(s, x + 130000, y + dch - 310000, dcw - 260000, 280000, [[("Sample: see slide ", False)]], size=9, color=GT, anchor=MSO_ANCHOR.MIDDLE)
-    DEL_REFS.append((ref, smp))
+# ---------------------------------------------------------------- deliverables (simple table)
+s = head("Our Deliverables", sub="Six deliverables across the three workstreams, provided as editable Word, Excel and PowerPoint files that become STC Bahrain's property. Each key deliverable goes through two to three review cycles.")
+DEL = [("D1", "Current-State AI Governance Assessment Report", "WS1  Assess", "Word / PPT", [1, 3], True),
+       ("D2", "AI Inventory and Use-Case Baseline", "WS1  Assess", "Excel", [4], True),
+       ("D3", "AI Governance Framework (principles, components, mapping)", "WS2  Develop", "Word / PPT", [2], True),
+       ("D3.1", "AI governance policy, principles and acceptable use", "WS2  Develop", "Word", [2], False),
+       ("D3.2", "Control requirements and standards alignment map", "WS2  Develop", "Excel / Word", [3], False),
+       ("D4", "Governance Structure and Roles, Responsibilities (RACI)", "WS3  Define", "Excel / Word", [5], True),
+       ("D5", "AI Risk Tiering and Impact Assessment Methodology", "WS2  Develop", "Word / Excel", [4], True),
+       ("D5.1", "Use-case intake, approval and monitoring procedures", "WS2  Develop", "Word / Excel", [], False),
+       ("D6", "Reporting and Escalation Model with KRIs", "WS3  Define", "Word / PPT / Excel", [5], True)]
+rows = [["ID", "Deliverable", "Workstream", "Format", "Illustrative sample"]] + [[d[0], d[1] if d[5] else "      " + d[1], d[2], d[3], "-"] for d in DEL]
+fills = {(r, c): (LAV if DEL[r - 1][5] else WHITE) for r in range(1, len(rows)) for c in range(5)}
+dt = table(s, L, 1850000, CW, rows, [0.7, 6.2, 1.7, 1.9, 1.7], size=11, rowh=445000, fills=fills)
+DEL_REFS = []
+for r, d in enumerate(DEL, 1):
+    for c in range(5):
+        for run in dt.cell(r, c).text_frame.paragraphs[0].runs:
+            run.font.bold = bool(d[5] and c in (0, 1)); run.font.color.rgb = PLUM if (d[5] and c == 0) else INK
+    DEL_REFS.append((dt.cell(r, 4), d[4]))
 DEL_SLIDE = s
 
 
@@ -573,9 +569,9 @@ for ref, smp in SAMPLE_REFS:
     nums = [pos[id(SAMPLE_SLIDES[n - 1])] for n in smp]
     ref.text_frame.paragraphs[0].runs[0].text = ("Sample: see slide " if len(nums) < 2 else "Samples: see slides ") + " and ".join(str(n) for n in nums)
 # sample slide references on the deliverables slide
-for ref, smp in DEL_REFS:
+for cell, smp in DEL_REFS:
     nums = [pos[id(SAMPLE_SLIDES[n - 1])] for n in smp]
-    r0 = ref.text_frame.paragraphs[0].runs[0]; r0.text = "Sample: see slide " + " and ".join(str(n) for n in nums) if len(nums) < 2 else "Samples: see slides " + " and ".join(str(n) for n in nums)
+    if nums: cell.text_frame.paragraphs[0].runs[0].text = ("Slide " if len(nums) < 2 else "Slides ") + " and ".join(str(n) for n in nums)
 
 # ---------------------------------------------------------------- finish: order, drop, rebrand footers
 lst = prs.slides._sldIdLst
