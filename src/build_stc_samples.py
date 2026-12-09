@@ -397,6 +397,67 @@ def framework_doc():
     d.save(os.path.join(OUT, "D4_AI_Governance_Framework_SAMPLE.docx"))
 
 
+
+def report_doc():
+    d = new_doc(); doc_banner(d, "Current-State AI Governance Assessment Report", "Draft for sponsor review  |  Version 0.2")
+    h(d, "1.  Executive summary")
+    para(d, "STC Bahrain has started to use AI in customer care, network operations and analytics, but governance is not yet consistent. Overall maturity is Developing (2.1 out of 4) against a target of 3.4. Ownership, risk assessment and privacy controls for AI show the largest gaps.", size=9.5)
+    t = d.add_table(rows=2, cols=4); t.style = "Table Grid"
+    for i, (k, v, c) in enumerate([("Overall maturity", "2.1 / 4", LAV), ("Target maturity", "3.4 / 4", LAV), ("AI use cases identified", "38", LAV), ("Priority gaps", "6", T_HIGH)]):
+        cell_text(t.cell(0, i), k, size=8, bold=True, color=WHITE, bg=GT, align=WD_ALIGN_PARAGRAPH.CENTER); cell_text(t.cell(1, i), v, size=14, bold=True, color=PLUM, bg=c, align=WD_ALIGN_PARAGRAPH.CENTER)
+    h(d, "2.  Maturity by domain")
+    t = d.add_table(rows=1, cols=5); t.style = "Table Grid"
+    for i, lab in enumerate(["Domain", "Current", "Target", "Gap", "Key observation"]): cell_text(t.cell(0, i), lab, size=9, bold=True, color=WHITE, bg=GT)
+    rows = [("AI governance", 1.7, 3.7, "No single owner; no AI committee"), ("AI risk & security", 1.7, 3.3, "No AI risk tiering; vendor AI not assessed"), ("Training & awareness", 2.5, 3.5, "General awareness only"), ("Strategy & value", 2.0, 3.0, "Use cases run team by team"),
+            ("Data & technology", 2.5, 3.5, "Data classification not applied to AI"), ("AI privacy & data quality", 1.5, 3.5, "PDPL impact assessment not tailored to AI")]
+    for i, (dm, c, tg, ob) in enumerate(rows):
+        r = t.add_row(); gap = tg - c
+        cell_text(r.cells[0], dm, size=9, bold=True); cell_text(r.cells[1], f"{c:.1f}", size=9, bg=T_CRIT if c < 2 else T_HIGH if c < 2.5 else T_MED, align=WD_ALIGN_PARAGRAPH.CENTER)
+        cell_text(r.cells[2], f"{tg:.1f}", size=9, align=WD_ALIGN_PARAGRAPH.CENTER); cell_text(r.cells[3], f"{gap:.1f}", size=9, bg=T_CRIT if gap >= 2 else T_HIGH if gap >= 1.5 else T_MED, align=WD_ALIGN_PARAGRAPH.CENTER); cell_text(r.cells[4], ob, size=9)
+    t.autofit = False
+    for i_, w in enumerate([4.0, 1.7, 1.7, 1.5, 8.5]): t.columns[i_].width = Cm(w)
+    for r in t.rows:
+        for c, w in zip(r.cells, [4.0, 1.7, 1.7, 1.5, 8.5]): c.width = Cm(w)
+    h(d, "3.  Key findings")
+    for n, s_ in enumerate(["Accountability for AI decisions sits with individual teams; there is no enterprise owner or forum.", "There is no central inventory of AI, including AI embedded in vendor tools.", "Privacy impact assessment is not applied to AI use cases that process personal data.",
+                            "Contracts with AI vendors are silent on use of STC Bahrain data for training.", "Monitoring of AI performance and incidents is informal."], 1):
+        p = para(d, f"{n}.   {s_}", size=9.5, space_after=3); p.paragraph_format.left_indent = Cm(0.6); p.paragraph_format.first_line_indent = Cm(-0.6)
+    h(d, "4.  Priority recommendations")
+    para(d, "Establish an AI governance committee and named owners; create the AI register; introduce risk tiering with proportionate approvals; extend privacy impact assessment to AI; add AI terms to vendor contracts.", size=9.5)
+    d.save(os.path.join(OUT, "D1_Current_State_Assessment_Report_SAMPLE.docx"))
+
+
+def procedure_doc():
+    d = new_doc(); doc_banner(d, "AI Use-Case Intake, Approval and Monitoring Procedure", "Draft for approval  |  Version 0.3")
+    t = d.add_table(rows=2, cols=4); t.style = "Table Grid"
+    for i, (k, v) in enumerate([("Owner", "AI office"), ("Approver", "AI Governance Committee"), ("Applies to", "All AI use cases"), ("Review", "Annual")]):
+        cell_text(t.cell(0, i), k, size=8, bold=True, color=WHITE, bg=GT, align=WD_ALIGN_PARAGRAPH.CENTER); cell_text(t.cell(1, i), v, size=8.5, align=WD_ALIGN_PARAGRAPH.CENTER, bg=MIST)
+    h(d, "1.  Purpose")
+    para(d, "This procedure sets out the steps for registering, assessing, approving and monitoring AI use cases so that each receives governance proportionate to its risk.", size=9.5)
+    h(d, "2.  Procedure steps")
+    t = d.add_table(rows=1, cols=4); t.style = "Table Grid"
+    for i, lab in enumerate(["Step", "Activity", "Owner", "Output / tool"]): cell_text(t.cell(0, i), lab, size=9, bold=True, color=WHITE, bg=GT)
+    steps = [("1  Register", "Complete the intake form and register the use case", "Business owner", "AI register entry"), ("2  Screen and tier", "Answer the screening questions; the score sets the risk tier", "AI office", "Risk tier"),
+             ("3  Assess", "Complete the assessments required for the tier: risk, privacy impact, security, vendor", "Business owner with Risk, Privacy", "Assessment pack"), ("4  Review", "Challenge assessments and agree required controls", "Risk and Compliance", "Review note"),
+             ("5  Approve", "Approve by tier: owner, AI office, committee, committee and ExCo", "Approver by tier", "Approval record"), ("6  Deploy", "Verify controls and sign-off before go-live", "IT / Data", "Go-live checklist"),
+             ("7  Monitor", "Track KRIs, incidents and changes; review at the set frequency", "Business owner", "KRI report")]
+    for i, row in enumerate(steps):
+        r = t.add_row()
+        for j, v in enumerate(row): cell_text(r.cells[j], v, size=9, bold=(j == 0), bg=MIST if i % 2 == 0 else None)
+    t.autofit = False
+    for i_, w in enumerate([2.9, 7.3, 3.8, 3.4]): t.columns[i_].width = Cm(w)
+    for r in t.rows:
+        for c, w in zip(r.cells, [2.9, 7.3, 3.8, 3.4]): c.width = Cm(w)
+    h(d, "3.  Approval and review by risk tier")
+    t = d.add_table(rows=1, cols=4); t.style = "Table Grid"
+    for i, lab in enumerate(["Tier", "Approval", "Target turnaround", "Review frequency"]): cell_text(t.cell(0, i), lab, size=9, bold=True, color=WHITE, bg=GT)
+    for tier, ap, ta, rv in [("Low", "Business owner", "2 days", "Annual"), ("Medium", "AI office", "5 days", "Semi-annual"), ("High", "AI Governance Committee", "10 days", "Quarterly"), ("Critical", "Committee and ExCo", "15 days", "Continuous")]:
+        r = t.add_row(); cell_text(r.cells[0], tier, size=9, bold=True, bg=TIER[tier]); cell_text(r.cells[1], ap, size=9); cell_text(r.cells[2], ta, size=9); cell_text(r.cells[3], rv, size=9)
+    h(d, "4.  Records")
+    para(d, "All decisions, assessments and conditions of approval are recorded in the AI register and retained under the records policy.", size=9.5)
+    d.save(os.path.join(OUT, "D5_1_Intake_Approval_Monitoring_Procedure_SAMPLE.docx"))
+
+
 # ====================================================================== render + image processing
 def render(path):
     d = os.path.join(OUT, "_pdf"); os.makedirs(d, exist_ok=True)
@@ -418,11 +479,14 @@ def finish(png, name, blur=1.5, width=1100, pad=14, max_aspect=None):
 
 
 if __name__ == "__main__":
-    maturity(); alignment(); tiering(); register(); raci(); dashboard(); policy_doc(); framework_doc()
-    jobs = [("D5_AI_Governance_Policy_SAMPLE.docx", "s1_policy", 1.30), ("D4_AI_Governance_Framework_SAMPLE.docx", "s1_framework", 1.30),
+    import sys as _s
+    only = set(_s.argv[2:])
+    maturity(); alignment(); tiering(); register(); raci(); dashboard(); policy_doc(); framework_doc(); report_doc(); procedure_doc()
+    jobs = [("D1_Current_State_Assessment_Report_SAMPLE.docx", "s5_report", 1.30), ("D5_1_Intake_Approval_Monitoring_Procedure_SAMPLE.docx", "s5_procedure", 1.30), ("D5_AI_Governance_Policy_SAMPLE.docx", "s1_policy", 1.30), ("D4_AI_Governance_Framework_SAMPLE.docx", "s1_framework", 1.30),
             ("D1_AI_Governance_Maturity_Scorecard_SAMPLE.xlsx", "s2_maturity", 1.6), ("D7_Standards_Alignment_Map_SAMPLE.xlsx", "s2_alignment", 1.30),
             ("D6_AI_Risk_Tiering_Matrix_SAMPLE.xlsx", "s3_tiering", 1.6), ("D2_AI_Use_Case_Register_SAMPLE.xlsx", "s3_register", 1.30),
             ("D10_AI_Governance_RACI_SAMPLE.xlsx", "s4_raci", 1.30), ("D11_AI_Governance_Dashboard_SAMPLE.xlsx", "s4_dashboard", 1.30)]
     for f, name, mx in jobs:
+        if only and name not in only: continue
         finish(render(os.path.join(OUT, f)), name, max_aspect=mx)
         print("ok", name)

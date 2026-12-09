@@ -181,7 +181,7 @@ set_nonempty(shape_named(s, "Rectangle 8"), [
     "We bring a standards-led approach based on ISO/IEC 42001, the NIST AI Risk Management Framework and the Bahrain PDPL, with a risk-tiered design so that governance is proportionate and workable."])
 set_nonempty(shape_named(s, "Rectangle 9"), [
     None,
-    "Our delivery is milestone-based with defined review cycles and four stage gates, so you know what you will receive and when. Every deliverable will be provided in editable Word, Excel and PowerPoint formats and will become the property of STC Bahrain.",
+    "Our delivery is milestone-based with defined review cycles and four stage gates over eight weeks, so you know what you will receive and when. Every deliverable will be provided in editable Word, Excel and PowerPoint formats and will become the property of STC Bahrain.",
     "Our promise is to provide you with seamless, consistent, high-quality client service, drawing on our network, and to leave STC Bahrain able to operate its AI governance framework independently.",
     None, None])
 set_nonempty(shape_named(s, "Rectangle 10"), ["December 2026", "GTB/------------/26", "Executive Management", "STC Bahrain", "Kingdom of Bahrain"])
@@ -191,254 +191,233 @@ for sh in walk(s.shapes):
         set_nonempty(sh, ["Grant Thornton Bahrain", "Kingdom of Bahrain"])
 ORDER.append(s)
 
-# ====================================================================== EXECUTIVE SUMMARY
-sep("Executive\nSummary")
-s = head("Executive Summary")
-cwid = (CW - 150000) // 2
-strip(s, L, 1330000, cwid, 290000, "Our understanding of STC Bahrain's needs")
-shp(s, RECT, L, 1620000, cwid, 2480000, MIST)
-txt(s, L + 80000, 1680000, cwid - 160000, 2400000, [
-    [("AI is entering the telecom value chain: ", True), ("customer-care assistants, network operations, fraud and revenue assurance, and AI features embedded in vendor platforms.", False)],
-    [("Expectations are rising: ", True), ("the Bahrain PDPL applies whenever AI processes personal data, and international standards such as ISO/IEC 42001 and the NIST AI RMF, and the EU AI Act, are shaping practice.", False)],
-    [("Governance should enable adoption: ", True), ("clear ownership for every AI system, risk-based approvals, and consistent controls across business units, vendors and Group.", False)],
-    [("STC Bahrain needs a framework that is ", False), ("aligned, proportionate, operable and evidenced.", True)]], size=11.5, bullet=True, spacing=7, color=INK)
-x2 = L + cwid + 150000
-strip(s, x2, 1330000, cwid, 290000, "Objectives of the engagement")
-shp(s, RECT, x2, 1620000, cwid, 2480000, GREYBG)
-for i, (h_, d_) in enumerate([("Assess", "Identify and assess existing AI-related controls, governance practices and oversight mechanisms."),
-                              ("Develop", "Develop an AI governance framework aligned with international standards, leading practices and regulatory expectations."),
-                              ("Define", "Define governance structures, roles, responsibilities and oversight requirements for AI initiatives and solutions.")]):
-    y = 1700000 + i * 780000
-    shp(s, OVAL, x2 + 100000, y + 90000, 420000, 420000, ACC[i])
-    txt(s, x2 + 100000, y + 90000, 420000, 420000, [[(str(i + 1), True)]], size=13, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    txt(s, x2 + 640000, y, cwid - 760000, 740000, [[(h_ + ": ", True), (d_, False)]], size=10.5, color=INK, anchor=MSO_ANCHOR.MIDDLE)
-stats = [("3", "Workstreams", "Assess, Develop, Define"), ("12", "Deliverables", "Word, Excel and PowerPoint"), ("~12 weeks", "Engagement duration", "From mobilisation"), ("4", "Stage gates", "Workplan to handover"), ("2-3", "Review cycles", "Per key deliverable")]
-sw5 = (CW - 4 * 100000) // 5
-shp(s, RECT, L, 4250000, CW, 1050000, MIST)
-for i, (v, l_, d_) in enumerate(stats):
-    x = L + i * (sw5 + 100000)
-    txt(s, x, 4290000, sw5, 420000, [[(v, True)]], size=20, color=GT, align=PP_ALIGN.CENTER)
-    txt(s, x, 4730000, sw5, 240000, [[(l_, True)]], size=10, color=INK, align=PP_ALIGN.CENTER)
-    txt(s, x, 4960000, sw5, 240000, d_, size=9, color=GREY, align=PP_ALIGN.CENTER)
-shp(s, RR, L, 5450000, CW, 800000, PLUM, r=0.08)
-txt(s, L + 200000, 5450000, CW - 400000, 800000, [[("Our reading of the engagement: ", True), ("this is not a policy-writing exercise. STC Bahrain needs an AI governance framework that people will actually use, starting from what is already in place, with clear structures and oversight, so that AI can be adopted with confidence from day one.", False)]], size=11, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-
-# ====================================================================== SCOPE OF WORK
-sep("Scope of Work")
-WS = [
-    ("WS1:", "Current-State Assessment (Assess)", "To identify and assess STC Bahrain's existing AI-related controls, governance practices and oversight mechanisms, establish an evidence-based baseline and confirm priorities for the framework.",
-     [("ic_docs", "Review policies, standards and procedures relevant to AI, data, privacy, risk, security and procurement"), ("ic_people", "Interview key stakeholders across Executive Management, Risk, Compliance, Legal, Privacy, IT, Data and business units"),
-      ("ic_search", "Discover and inventory AI systems in use or planned, including AI embedded in vendor tools"), ("ic_doccheck", "Assess controls and oversight across six domains against the target standards and score maturity"),
-      ("ic_risk", "Identify gaps, risks and dependencies, ranked by impact and effort"), ("ic_check", "Confirm findings with the sponsor and agree priorities for the framework design")],
-     ["D1  Current-State AI Governance Assessment Report", "D2  AI Inventory and Use-Case Baseline", "D3  Gap Analysis and Priority Recommendations"]),
-    ("WS2:", "AI Governance Framework (Develop)", "To develop an AI governance framework aligned with relevant international standards, leading practices and regulatory expectations, which STC Bahrain can operate and evidence.",
-     [("ic_doccheck", "Establish the requirements baseline from ISO/IEC 42001, NIST AI RMF, ISO/IEC 23894, PDPL and the EU AI Act"), ("ic_org", "Define responsible-AI principles and the framework architecture with the sponsor"),
-      ("ic_risk", "Design the AI risk tiering and impact assessment methodology"), ("ic_gears", "Specify control requirements by risk tier and map them to the standards"),
-      ("ic_docs", "Draft policy, standards, procedures and templates, co-authored with STC Bahrain teams"), ("ic_target", "Pilot intake and tiering on real use cases and refine before approval")],
-     ["D4  AI Governance Framework", "D5  AI Governance Policy, Principles and Acceptable Use", "D6  AI Risk Tiering and Impact Assessment Methodology", "D7  Control Requirements and Standards Alignment Map", "D8  Use-Case Intake, Approval and Monitoring Procedures"]),
-    ("WS3:", "Governance Structures and Oversight (Define)", "To define governance structures, roles, responsibilities and oversight requirements for AI initiatives and solutions, so that accountability is clear from idea to retirement.",
-     [("ic_org", "Review existing committees, delegated authorities and reporting lines, building on what exists"), ("ic_layers", "Design the governance structure: committee, AI office and links to Risk, Security, Privacy and Group"),
-      ("ic_people", "Define roles and responsibilities (RACI) across the three lines for each AI activity"), ("ic_eye", "Set oversight requirements: approval authority by tier, reporting cadence, KRIs and escalation"),
-      ("ic_docs", "Draft committee charters and the operating calendar"), ("ic_bulb", "Walk through with owners; finalise the implementation roadmap and handover")],
-     ["D9  Governance Structure and Committee Charters", "D10  Roles, Responsibilities (RACI) and Oversight Requirements", "D11  Reporting and Escalation Model with KRIs", "D12  Implementation Roadmap and Handover Pack"]),
-]
-for k, (tagw, name, obj, acts, dels) in enumerate(WS):
-    s = head("Scope of Work", f"({k + 1}/3)")
-    box(s, L, 1308950, 1051560, 292608, fill=PLUM, text=tagw, size=11, bold=True, color=WHITE)
-    box(s, 1508760, 1308950, R - 1508760, 292608, fill=GT, text=name, size=11, bold=True, color=WHITE, shape=MSO_SHAPE.PENTAGON, align=PP_ALIGN.LEFT)
-    box(s, L, 1656422, 1051560, 438912, fill=PLUM, text="Objectives", size=10.5, bold=True, color=WHITE)
-    box(s, 1508760, 1656422, R - 1508760, 438912, fill=GT, text=obj, size=10.5, bold=True, color=WHITE, align=PP_ALIGN.LEFT)
-    box(s, L, 2168486, CW, 237744, fill=GT, shape=RR, radius=0.5, text="Detailed Activities", size=10, bold=True, color=WHITE)
-    shp(s, RECT, L, 2479382, CW, 2697480, WHITE, line=GT)
-    for i, (ic, t_) in enumerate(acts):
-        x = 530352 + (i % 3) * 3749040; y = 2589110 + (i // 3) * 1280160
-        shp(s, RR, x, y, 3639312, 1170432, GREYBG, r=0.12)
-        icon(s, ic, x + 90000, y + 320000, 530352, fill=ACC[i % 5])
-        txt(s, x + 710000, y + 40000, 2830000, 1090000, t_, size=10, color=INK, anchor=MSO_ANCHOR.MIDDLE)
-    shp(s, RR, 2081107, 5286590, R - 2081107, 923544 + 90000, GREYBG, r=0.1)
-    box(s, L + 30000, 5380000, 1560000, 650000, fill=TEAL, text="Deliverables", size=11, bold=True, color=WHITE, shape=MSO_SHAPE.PENTAGON)
-    two = len(dels) > 3
-    for i, d_ in enumerate(dels):
-        cx = 2200000 + (i // 3) * 4950000 if two else 2200000
-        cy = 5330000 + (i % 3) * 270000 if two else 5330000 + i * 280000
-        txt(s, cx, cy, 4900000 if two else 9400000, 260000, [[(d_, False)]], size=10, color=INK)
-
-# ---------------------------------------------------------------- assumptions
-s = head("Scope Assumptions & Limitations")
-shp(s, RECT, L, 1330000, CW, 4950000, WHITE, line=GT)
-txt(s, L + 100000, 1380000, CW - 200000, 4850000, [
-    [("Scope limitations:", True)],
-    [("The scope covers STC Bahrain. Group-level policies are considered where they apply but are not redesigned.", False)],
-    [("The framework applies to AI developed, procured or embedded in tools used by STC Bahrain.", False)],
-    [("The assessment is based on documents, interviews and walkthroughs. It is not a technical audit or testing of individual AI systems or models.", False)],
-    [("STC Bahrain will nominate an executive sponsor and a day-to-day coordinator in Risk or Compliance, and make stakeholders available in the first two weeks.", False)],
-    [("STC Bahrain will share its policies, an indication of known AI use cases and vendor platforms with AI features, and will provide review comments within about five working days.", False)],
-    [("Each key deliverable goes through two to three review cycles; final approval rests with STC Bahrain's delegation of authority.", False)],
-    [("Workshops and interviews are held on site in Bahrain where practical, with limited remote support. Deliverables are in English.", False)],
-    [("Confidential STC Bahrain information is handled under the agreed confidentiality terms and is not uploaded to public AI platforms.", False)],
-    [("", False)],
-    [("Out of scope:", True)],
-    [("Implementation of the framework, selection or configuration of AI governance tooling, and remediation of identified gaps (a roadmap is provided).", False)],
-    [("Technical testing, bias or security assessment of individual AI models; legal advice on regulatory interpretation.", False)],
-    [("Ownership of AI risks and decisions, which remains with STC Bahrain.", False)]], size=11.5, spacing=5, color=INK, bullet=False)
-# bold headings / bullets formatting: emulate by recolouring the two heading paragraphs
-for sh in s.shapes:
-    if sh.has_text_frame and sh.text_frame.text.startswith("Scope limitations"):
-        for p in sh.text_frame.paragraphs:
-            t = p.text
-            if t in ("Scope limitations:", "Out of scope:"):
-                for r in p.runs: r.font.color.rgb = GT; r.font.size = Pt(13)
-            elif t.strip():
-                p.runs[0].text = "•  " + p.runs[0].text
-
-# ====================================================================== OUR APPROACH
-sep("Our Approach")
-s = head("Our Overall Approach")
-shp(s, RR, L, 1320000, CW, 440000, LAV, r=0.15)
-txt(s, L + 120000, 1320000, CW - 240000, 440000, [[("Our approach is based on ", False), ("ISO/IEC 42001", True), (" and the ", False), ("NIST AI Risk Management Framework", True), (", with the ", False), ("Bahrain PDPL and ISO/IEC 27701", True), (" for privacy, tailored to STC Bahrain's context through risk-tiered design.", False)]], size=10.5, color=PLUM, anchor=MSO_ANCHOR.MIDDLE)
-shp(s, RR, L, 1850000, CW, 1000000, WHITE, line=LAV, r=0.05)
-phs = [("Mobilise", "Weeks 1-2", "Sponsor alignment, workplan, document and AI-inventory request"), ("Assess", "Weeks 2-5", "WS1  Current-state assessment, maturity and gaps"),
-       ("Design", "Weeks 5-10", "WS2 Framework and WS3 structures, roles and oversight"), ("Validate & hand over", "Weeks 10-12", "Workshops, approval pack, roadmap and handover")]
-pw = CW // 4
-for i, (n_, wk, d_) in enumerate(phs):
-    x = L + i * pw
-    shp(s, OVAL, x + 150000, 1920000, 330000, 330000, ACC[i])
-    txt(s, x + 150000, 1920000, 330000, 330000, [[(str(i + 1), True)]], size=12, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    txt(s, x + 560000, 1900000, pw - 600000, 230000, [[(n_, True)]], size=11, color=PLUM)
-    txt(s, x + 560000, 2120000, pw - 600000, 200000, wk, size=9, color=GREY)
-    txt(s, x + 150000, 2380000, pw - 250000, 450000, d_, size=9, color=INK)
-    if i < 3: shp(s, MSO_SHAPE.CHEVRON, x + pw - 90000, 2000000, 140000, 260000, LAV)
-cw3 = (CW - 2 * 100000) // 3
-pan = [("ISO/IEC 42001 and 23894", "AI management system and AI risk management", PLUM, ["Structure for policy, roles, risk assessment, impact assessment and lifecycle controls", "We use it for: control requirements, management-system structure and evidence", "Where: framework architecture, control standard, alignment map"]),
-       ("NIST AI RMF", "Govern, Map, Measure, Manage", GT, ["Practical functions for identifying, measuring and managing AI risk", "We use it for: risk tiering, maturity scoring and monitoring design", "Where: assessment method, tiering, KRIs"]),
-       ("Bahrain PDPL and ISO/IEC 27701", "Privacy and data protection", TEAL, ["Personal data obligations when AI processes personal data, incl. transfers and rights", "We use it for: privacy impact assessment and data-quality controls", "Where: impact assessment, data and privacy controls"])]
-for i, (h_, sub_, col, pts) in enumerate(pan):
-    x = L + i * (cw3 + 100000)
-    strip(s, x, 2980000, cw3, 480000, [[(h_, True)], [(sub_, False)]], col, size=10.5)
-    shp(s, RECT, x, 3460000, cw3, 1380000, MIST)
-    txt(s, x + 70000, 3500000, cw3 - 140000, 1320000, pts, size=9.5, bullet=True, spacing=3, color=INK)
-txt(s, L, 4930000, CW, 260000, [[("Running across all phases", True)]], size=11, color=PLUM)
-runs = [("Governance & PMO", "Weekly check-ins, steering checkpoints, four stage gates and quality review by Partner and Director", PLUM), ("Stakeholder collaboration", "Risk, Compliance, Legal, Privacy, IT and business units co-author drafts", TEAL),
-        ("Standards & quality", "Requirements traced to standards; two to three review cycles per key deliverable", VIO), ("Capability transfer", "Co-delivery with STC Bahrain teams so the framework is owned from day one", CORAL)]
-rw = (CW - 3 * 90000) // 4
-for i, (h_, d_, col) in enumerate(runs):
-    x = L + i * (rw + 90000)
-    strip(s, x, 5200000, rw, 260000, h_, col, size=10)
-    shp(s, RECT, x, 5460000, rw, 800000, GREYBG)
-    txt(s, x + 60000, 5490000, rw - 120000, 750000, d_, size=9, color=INK)
-
-# ====================================================================== OUR METHODOLOGY
-sep("Our Methodology")
+# ====================================================================== body slides (v1 design under the template's banner headings)
+BAN = 1160000; FOOT = 6440000
+NIGHT = RGBColor(0x1A, 0x0F, 0x2E); PLUM2 = RGBColor(0x2E, 0x1A, 0x47); INK2 = RGBColor(0x22, 0x1B, 0x30); GREY2 = RGBColor(0x6B, 0x65, 0x78)
 
 
-def method(title, tag, stages, panels, outputs, foot=None, panel_h=2500000):
+def hd(title, tag=None, sub=None, bg=None, dark=False):
     s = head(title, tag)
-    chevrons(s, 1330000, stages)
-    pw_ = (CW - 2 * 100000) // 3; y0 = 1800000
-    for i, (h_, pts) in enumerate(panels):
-        x = L + i * (pw_ + 100000)
-        bullets_box(s, x, y0, pw_, panel_h, h_, pts, head_fill=[PLUM, GT, TEAL][i], size=11)
-    ty = y0 + panel_h + 150000
-    n = len(outputs); rowh = min(400000, (6280000 - ty) // (n + 1))
-    rows = [["Output", "Content", "Deliverable"]] + [list(o) for o in outputs]
-    table(s, L, ty, CW, rows, [3.2, 8.3, 1.2], size=10, rowh=rowh)
-    if foot: note(s, ty + rowh * (n + 1) + 40000, foot)
+    if bg is not None: shp(s, RECT, 0, BAN, SW, FOOT - BAN, bg)
+    if sub: txt(s, L, 1230000, CW, 400000, sub, size=12.5, color=LAV if dark else GREY2)
     return s
 
 
-method("Current-State Assessment Methodology", "(WS1)",
-       ["Document review", "Stakeholder interviews", "AI discovery", "Maturity assessment", "Gap analysis", "Findings and plan"],
-       [("What we review", ["AI, data, privacy, security, risk and procurement policies and standards", "Existing committees, charters and delegated authorities", "Project, architecture and vendor records for AI systems", "Prior reviews and audits, used as reference only"]),
-        ("Who we engage", ["Executive sponsor and Executive Management", "Risk, Compliance, Legal and Privacy (incl. the Data Protection Guardian)", "IT, Data and Security; Procurement and vendor management", "Business units using or planning AI: care, network, sales, finance"]),
-        ("How we assess", ["Six domains: governance, risk & security, training, strategy & value, data & technology, privacy & data quality", "Controls scored against ISO/IEC 42001, NIST AI RMF and PDPL expectations", "Gaps ranked by risk, effort and dependency", "Findings validated with the sponsor before the baseline is final"])],
-       [("Current-state AI governance assessment report", "Maturity by domain, current versus target, observations and evidence references", "D1"), ("AI inventory and use-case baseline", "Register of AI in use or planned, including AI in vendor tools, with owner, data and vendor details", "D2"),
-        ("Gap analysis and priority recommendations", "Prioritised gaps with impact, effort, dependencies and quick wins", "D3")], foot="Evidence-based: every finding is tied to a document, an interview or an observed control.")
+def card(s, x, y, w, h, head_t, body, accent, ic=None, size=11.5, head_size=14, bullet=False, spacing=3, head_h=480000):
+    shp(s, RR, x, y, w, h, WHITE, line=LAV, r=0.04)
+    shp(s, RECT, x, y, w, 70000, accent)
+    ty = y + 160000
+    if ic:
+        icon(s, ic, x + 130000, ty, 440000, fill=accent); tx = x + 690000; tw = w - 770000
+    else:
+        tx = x + 130000; tw = w - 260000
+    txt(s, tx, ty - 30000, tw, head_h - 40000, [[(head_t, True)]], size=head_size, color=PLUM2, anchor=MSO_ANCHOR.MIDDLE)
+    txt(s, x + 130000, ty + head_h, w - 260000, h - (ty - y) - head_h - 50000, body, size=size, bullet=bullet, spacing=spacing, color=INK2)
 
-method("AI Governance Framework Methodology", "(WS2)",
-       ["Requirements baseline", "Principles and architecture", "Risk tiering", "Control requirements", "Policy suite", "Pilot and refine"],
-       [("What we build on", ["ISO/IEC 42001 and 23894; NIST AI RMF", "Bahrain PDPL and ISO/IEC 27701", "EU AI Act for cross-border or EU-linked activity", "Findings and priorities from WS1"]),
-        ("How we co-design", ["Working sessions with Risk, Compliance, Legal, Privacy, IT and business units", "Principles and architecture agreed with the sponsor before drafting", "One purpose per document; teams co-author drafts", "Pilot on real use cases before approval"]),
-        ("How the framework is built", ["Principles: why and what we commit to", "Policy and standards: what must be true", "Procedures and tools: how to do it (intake, assessment, approval, monitoring)", "Templates: forms, registers and checklists teams actually use"])],
-       [("AI governance framework", "Principles, components and how they fit together, mapped to standards", "D4"), ("Policy, principles and acceptable use", "Board-level mandate, responsible-AI principles and staff dos and don'ts", "D5"),
-        ("Risk tiering and impact assessment methodology", "Tier criteria, scoring, impact and privacy assessment templates", "D6"), ("Control requirements and alignment map", "Controls by tier traced to ISO/IEC 42001, NIST AI RMF, EU AI Act and PDPL", "D7"),
-        ("Intake, approval and monitoring procedures", "Step-by-step workflow, forms and registers for the AI lifecycle", "D8")], panel_h=2150000)
 
-method("Governance Structures and Oversight Methodology", "(WS3)",
-       ["Review existing", "Design structure", "Roles and RACI", "Oversight requirements", "Charters and calendar", "Validate and embed"],
-       [("What we review", ["Boards, committees, charters and delegated authorities", "Risk, compliance, privacy and audit reporting lines", "Existing escalation routes and management information", "Group governance requirements that apply to STC Bahrain"]),
-        ("Who we engage", ["Executive sponsor and potential committee members", "Heads of Risk, Compliance, Privacy, IT, Data and Security", "Business owners of current and planned AI use cases", "Internal Audit for the assurance model"]),
-        ("How we define", ["Structure sized to STC Bahrain: committee, AI office or centre of excellence, links to Group", "RACI across the three lines for each AI activity", "Approval authority and review cadence by risk tier", "KRIs, thresholds and escalation triggers"])],
-       [("Governance structure and committee charters", "Operating structure, committee purpose, membership, authority and cadence", "D9"), ("RACI and oversight requirements", "Roles and decision rights; approval and oversight by risk tier", "D10"),
-        ("Reporting and escalation model", "KRIs, thresholds, dashboard design and escalation to committee and ExCo", "D11"), ("Implementation roadmap and handover pack", "Sequenced actions, quick wins, resources and the operating calendar", "D12")], panel_h=2350000)
+def band(s, y, text, fill=PLUM2, h=520000, size=12):
+    shp(s, RR, L, y, CW, h, fill, r=0.2)
+    txt(s, L + 220000, y, CW - 440000, h, text if isinstance(text, list) else [[(text, False)]], size=size, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
-# ---------------------------------------------------------------- stakeholder model
-s = head("Stakeholder Engagement Model", sub="Core engagement is on site in Bahrain, with limited remote support where practical. Indicative programme; the final stakeholder list is confirmed at mobilisation.")
+
+def chev(s, y, items, h=620000, size=12):
+    n = len(items); gap = -50000; w = (CW - gap * (n - 1)) // n
+    for i, t in enumerate(items):
+        box(s, L + i * (w + gap), y, w, h, fill=ACC[i % 5], text=t, size=size, bold=True, color=WHITE, shape=MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON)
+    return w
+
+
+def steps_list(s, x, y, w, steps, step_h=640000, col=VIO):
+    for i, (h_, d_) in enumerate(steps):
+        yy = y + i * step_h
+        shp(s, OVAL, x, yy + 40000, 420000, 420000, col)
+        txt(s, x, yy + 40000, 420000, 420000, [[(str(i + 1), True)]], size=13, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+        txt(s, x + 520000, yy, w - 520000, 260000, [[(h_, True)]], size=12.5, color=PLUM2)
+        txt(s, x + 520000, yy + 255000, w - 520000, step_h - 250000, d_, size=10.5, color=GREY2)
+
+
+def chips(s, x, y, ids, w=3000000, h=520000):
+    shp(s, RR, x, y, w, h, LAV, r=0.2)
+    txt(s, x + 130000, y, w - 200000, h, [[("Deliverables  ", True), (ids, False)]], size=11, color=GT, anchor=MSO_ANCHOR.MIDDLE)
+
+
+# ====================================================================== EXECUTIVE SUMMARY
+sep("Executive\nSummary")
+s = hd("Executive Summary", bg=MIST)
+cw3 = (CW - 2 * 170000) // 3
+ctx = [("AI is entering the telecom value chain", ["Customer-care assistants and next-best-offer engines", "Network operations, fault prediction and optimisation", "Fraud, revenue assurance and credit risk", "AI features embedded in vendor platforms and tools"], "ic_ai", TEAL),
+       ("Expectations are rising", ["Bahrain PDPL applies whenever AI processes personal data", "International standards such as ISO/IEC 42001 and NIST AI RMF are shaping practice", "The EU AI Act matters for cross-border activity"], "ic_doccheck", VIO),
+       ("Governance should enable adoption", ["Clear ownership for every AI system", "Risk-based approvals: light for low risk, rigorous for high risk", "Consistent controls across business units, vendors and Group"], "ic_org", GT)]
+for i, (h_, pts, ic, col) in enumerate(ctx):
+    card(s, L + i * (cw3 + 170000), 1400000, cw3, 2550000, h_, pts, col, ic=ic, size=12, bullet=True, spacing=5)
+shp(s, RR, L, 4150000, CW, 2150000, PLUM2, r=0.05)
+txt(s, L + 250000, 4220000, CW - 500000, 340000, [[("WHAT STC BAHRAIN NEEDS", True)]], size=11, color=TEAL)
+need = [("Aligned", "to international standards, leading practice and regulatory expectations"), ("Proportionate", "risk-tiered so governance scales with the risk of each AI use"),
+        ("Operable", "defined roles, forums and workflows that teams can follow from day one"), ("Evidenced", "assurance, reporting and records that withstand scrutiny")]
+nw = (CW - 500000 - 3 * 150000) // 4
+for i, (h_, d_) in enumerate(need):
+    x = L + 250000 + i * (nw + 150000)
+    shp(s, RECT, x, 4620000, nw, 40000, ACC[i])
+    txt(s, x, 4700000, nw, 340000, [[(h_, True)]], size=15, color=WHITE)
+    txt(s, x, 5050000, nw, 700000, d_, size=11, color=LAV)
+txt(s, L + 250000, 5700000, CW - 500000, 480000, [[("In this engagement: ", True), ("3 workstreams  ·  6 deliverables  ·  8 weeks  ·  4 stage gates  ·  2 review cycles per key deliverable", False)]], size=12, color=GOLD, anchor=MSO_ANCHOR.MIDDLE)
+
+# ====================================================================== SCOPE OF WORK
+sep("Scope of Work")
+s = hd("Scope of Work", bg=NIGHT, dark=True)
+sc = [("01", "Assess", "Identify and assess existing AI-related controls, governance practices and oversight mechanisms.", "Where STC Bahrain stands today", TEAL),
+      ("02", "Develop", "Develop an AI governance framework aligned with relevant international standards, leading practices and regulatory expectations.", "The framework STC Bahrain will operate", VIO),
+      ("03", "Define", "Define governance structures, roles, responsibilities and oversight requirements for AI initiatives and solutions.", "Who decides, who owns, who checks", CORAL)]
+sw3 = (CW - 2 * 200000) // 3
+for i, (n, h_, d_, o, col) in enumerate(sc):
+    x = L + i * (sw3 + 200000); y = 1500000
+    shp(s, RR, x, y, sw3, 3500000, WHITE, r=0.05); alpha(s.shapes[-1], 10); shp(s, RECT, x, y, sw3, 80000, col)
+    txt(s, x + 200000, y + 150000, 1300000, 700000, [[(n, True)]], size=40, color=col)
+    txt(s, x + 200000, y + 900000, sw3 - 400000, 420000, [[(h_, True)]], size=22, color=WHITE)
+    txt(s, x + 200000, y + 1400000, sw3 - 400000, 1300000, d_, size=13, color=LAV)
+    pill(s, x + 200000, y + 2900000, sw3 - 400000, 340000, o, col, size=10.5)
+    if i < 2: shp(s, MSO_SHAPE.RIGHT_ARROW, x + sw3 + 30000, y + 1600000, 140000, 300000, GOLD)
+shp(s, RR, L, 5250000, CW, 700000, GOLD, r=0.2)
+txt(s, L + 250000, 5250000, CW - 500000, 700000, [[("Outcome: ", True), ("an approved AI governance framework, with clear structures and oversight, that STC Bahrain can run from day one.", False)]], size=13.5, color=NIGHT, anchor=MSO_ANCHOR.MIDDLE)
+
+s = hd("Scope Assumptions & Limitations")
+cw2 = (CW - 170000) // 2
+card(s, L, 1400000, cw2, 4800000, "Scope assumptions", ["Scope covers STC Bahrain; Group-level policies are considered where they apply but are not redesigned", "The framework applies to AI developed, procured or embedded in tools used by STC Bahrain",
+                                                        "Assessment is based on documents, interviews and walkthroughs; it is not a technical audit or testing of individual AI systems", "Implementation of the framework is outside this scope; a roadmap is provided",
+                                                        "Deliverables are in English and go through two review cycles"], TEAL, ic="ic_doccheck", size=13, bullet=True, spacing=9)
+card(s, L + cw2 + 170000, 1400000, cw2, 4800000, "What we need from STC Bahrain", ["An executive sponsor and a day-to-day coordinator in Risk or Compliance, named at kick-off", "Stakeholder sessions scheduled in the first two weeks and documents shared in week 1",
+                                                                                    "Information on known AI use cases and vendor platforms with AI features", "Decisions and review comments within about three working days, to hold the eight-week plan",
+                                                                                    "Alignment with STC Group requirements where applicable"], VIO, ic="ic_people", size=13, bullet=True, spacing=9)
+
+# ====================================================================== OUR APPROACH
+sep("Our Approach")
+s = hd("Our Overall Approach", bg=MIST, sub="Indicative duration eight weeks (two months) from mobilisation; phases overlap so that findings shape the design as it develops.")
+w = chev(s, 1750000, ["1  Mobilise", "2  Assess", "3  Design", "4  Validate & hand over"], h=600000, size=13)
+phs = [("Week 1", ["Kick-off and sponsor alignment", "Document and AI-inventory request", "Stakeholder map and interview plan"], "Workplan, stakeholder map"),
+       ("Weeks 2-4", ["Review of policies, controls and oversight", "Interviews and AI use-case discovery", "Maturity assessment and gap analysis"], "Current-state report, inventory"),
+       ("Weeks 4-7", ["Framework, principles and policy suite", "Risk tiering and control requirements", "Structures, roles, RACI and reporting"], "Framework and structures"),
+       ("Weeks 7-8", ["Workshops with owners and committee", "Approval pack and roadmap", "Handover to the team"], "Approved framework")]
+for i, (wk, pts, out) in enumerate(phs):
+    x = L + i * (w - 50000) + 25000; ww = w - 100000
+    shp(s, RR, x, 2450000, ww, 2150000, WHITE, line=LAV, r=0.04)
+    txt(s, x + 100000, 2500000, ww - 200000, 260000, [[(wk, True)]], size=10.5, color=ACC[i % 5])
+    txt(s, x + 100000, 2780000, ww - 200000, 1250000, pts, size=10.5, bullet=True, spacing=3, color=INK2)
+    shp(s, RR, x + 80000, 4060000, ww - 160000, 440000, LAV, r=0.3); txt(s, x + 80000, 4060000, ww - 160000, 440000, [[(out, True)]], size=10, color=GT, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+txt(s, L, 4750000, CW, 300000, [[("WHAT WE DRAW ON", True)]], size=10.5, color=TEAL)
+std = [("ISO/IEC 42001", "AI management system"), ("NIST AI RMF, ISO/IEC 23894", "AI risk management"), ("Bahrain PDPL, ISO/IEC 27701", "Privacy and data protection"), ("EU AI Act", "Regulatory expectations"), ("IIA Three Lines Model", "Roles and oversight")]
+sw5 = (CW - 4 * 90000) // 5
+for i, (h_, d_) in enumerate(std):
+    x = L + i * (sw5 + 90000)
+    shp(s, RR, x, 5060000, sw5, 720000, PLUM2, r=0.12)
+    txt(s, x + 70000, 5060000, sw5 - 140000, 720000, [[(h_, True)], [(d_, False)]], size=10, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, spacing=0)
+
+# ====================================================================== OUR METHODOLOGY
+sep("Our Methodology")
+s = hd("Current-State Assessment Methodology", "(WS1)", bg=WHITE)
+steps_list(s, L, 1400000, 5300000, [("Document review", "AI and data policies, risk and security standards, procurement and vendor terms, project and architecture records."),
+                                    ("Stakeholder interviews", "Executive sponsor, Risk and Compliance, IT, Data, Security, Legal and Privacy, and key business units."),
+                                    ("AI use-case discovery", "Build a baseline inventory of AI in use or planned, including AI embedded in vendor tools and shadow AI."),
+                                    ("Maturity assessment", "Score controls and oversight across six domains using GT's AI Readiness & Risk Assessment method."),
+                                    ("Gap analysis and priorities", "Rank gaps by risk and effort against the target framework; confirm with the sponsor.")], step_h=760000, col=TEAL)
+x2 = L + 5700000; w2 = R - x2
+txt(s, x2, 1350000, w2, 300000, [[("WHAT WE ASSESS - SIX DOMAINS", True)]], size=10.5, color=TEAL)
+doms = [("AI governance", "structure, policy, oversight, assurance"), ("AI risk & security", "risk framework, third parties, security"), ("Training & awareness", "literacy and role-based skills"),
+        ("Strategy & value", "ownership, portfolio, benefits"), ("Data & technology", "data governance, architecture, models"), ("AI privacy & data quality", "PDPL, minimisation, data quality")]
+dw2 = (w2 - 120000) // 2
+for i, (h_, d_) in enumerate(doms):
+    x = x2 + (i % 2) * (dw2 + 120000); y = 1680000 + (i // 2) * 800000
+    shp(s, RR, x, y, dw2, 700000, MIST, r=0.12); shp(s, RECT, x, y + 80000, 60000, 540000, ACC[i % 5])
+    txt(s, x + 140000, y, dw2 - 200000, 700000, [[(h_, True)], [(d_, False)]], size=10.5, color=PLUM2, anchor=MSO_ANCHOR.MIDDLE, spacing=0)
+chips(s, x2, 4200000, "D1 Current-state assessment report  ·  D2 AI inventory and use-case baseline", w2)
+band(s, 5500000, [[("Evidence-based: ", True), ("every finding is tied to a document, an interview or an observed control, not an opinion.", False)]], h=520000, size=11.5)
+
+s = hd("AI Governance Framework Methodology", "(WS2)", bg=WHITE)
+steps_list(s, L, 1400000, 5400000, [("Standards and regulatory baseline", "Map ISO/IEC 42001, NIST AI RMF, ISO/IEC 23894, PDPL and the EU AI Act into one requirements set."),
+                                    ("Principles and architecture", "Agree responsible-AI principles and the framework components with the sponsor."),
+                                    ("Risk tiering and control requirements", "Define AI risk tiers, impact assessment and the controls each tier must meet."),
+                                    ("Policy suite and procedures", "Draft policy, standards and procedures, one purpose per document, with STC Bahrain co-authoring."),
+                                    ("Test and refine", "Pilot the intake and tiering on real use cases; adjust before approval.")], step_h=800000)
+x2 = L + 5800000; w2 = R - x2
+txt(s, x2, 1350000, w2, 300000, [[("HOW THE FRAMEWORK IS BUILT", True)]], size=10.5, color=TEAL)
+for i, (h_, d_, col) in enumerate([("Principles", "Why and what: the commitments STC Bahrain makes on AI", GT), ("Policy and standards", "What must be true: mandatory requirements", VIO),
+                                   ("Procedures and tools", "How to do it: intake, assessment, approval, monitoring", TEAL), ("Templates", "Forms, registers and checklists teams actually use", CORAL)]):
+    y = 1680000 + i * 760000
+    shp(s, RR, x2, y, w2, 680000, col, r=0.1)
+    txt(s, x2 + 150000, y, 1800000, 680000, [[(h_, True)]], size=12, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+    txt(s, x2 + 2000000, y, w2 - 2100000, 680000, d_, size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
+chips(s, x2, 4800000, "D3 AI governance framework (3.1 Policy, principles and acceptable use; 3.2 Control requirements and alignment map)  ·  D5 Risk tiering and impact assessment methodology (5.1 Intake, approval and monitoring procedures)", w2, h=900000)
+
+s = hd("Governance Structure and Oversight Methodology", "(WS3)", bg=WHITE)
+steps_list(s, L, 1400000, 5000000, [("Review existing governance", "Boards, committees and delegated authorities; we build on what exists rather than duplicate it."),
+                                    ("Design the structure", "Committee, AI office or centre of excellence, and links to Risk, Security, Privacy and Group."),
+                                    ("Define roles and RACI", "Responsibilities across the three lines for each AI activity, with named role holders."),
+                                    ("Set oversight requirements", "Approval authority by risk tier, reporting cadence, KRIs and escalation triggers."),
+                                    ("Validate and embed", "Walk through with owners; agree the operating calendar and charters.")], step_h=800000)
+x2 = L + 5300000; w2 = R - x2
+txt(s, x2, 1350000, w2, 300000, [[("ILLUSTRATIVE OPERATING STRUCTURE", True)]], size=10.5, color=TEAL)
+shp(s, RR, x2, 1680000, w2, 560000, PLUM2, r=0.2); txt(s, x2, 1680000, w2, 560000, [[("Board / Executive Committee  -  oversight and risk appetite", True)]], size=11.5, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+shp(s, RR, x2 + 500000, 2380000, w2 - 1000000, 560000, GT, r=0.2); txt(s, x2 + 500000, 2380000, w2 - 1000000, 560000, [[("AI Governance Committee  -  decisions and approvals", True)]], size=11.5, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+shp(s, RR, x2 + 1000000, 3080000, w2 - 2000000, 480000, VIO, r=0.2); txt(s, x2 + 1000000, 3080000, w2 - 2000000, 480000, [[("AI office / centre of excellence", True)]], size=11, color=WHITE, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+lw3 = (w2 - 2 * 90000) // 3
+for i, (h_, d_, col) in enumerate([("1st line", "Business and technology own and operate AI", TEAL), ("2nd line", "Risk, Compliance, Privacy, Security challenge and set standards", GOLD), ("3rd line", "Internal Audit provides independent assurance", CORAL)]):
+    x = x2 + i * (lw3 + 90000)
+    shp(s, RR, x, 3700000, lw3, 1450000, WHITE, line=LAV, r=0.06); shp(s, RECT, x, 3700000, lw3, 80000, col)
+    txt(s, x + 90000, 3820000, lw3 - 180000, 300000, [[(h_, True)]], size=12, color=PLUM2)
+    txt(s, x + 90000, 4140000, lw3 - 180000, 1000000, d_, size=10, color=GREY2)
+chips(s, x2, 5300000, "D4 Governance structure and roles, responsibilities (RACI)  ·  D6 Reporting and escalation model with KRIs", w2, h=700000)
+
+s = hd("Stakeholder Engagement Model", bg=WHITE, sub="Core engagement on site in Bahrain with remote support where practical. Indicative; agreed at kick-off.")
 rows = [["Stakeholder group", "Role in the engagement", "How we engage", "Indicative sessions"],
-        ["Executive sponsor and Executive Management", "Sponsor and challenge; set risk appetite; approve framework and structures", "Kick-off, steering checkpoints, approval workshop", "~4"],
-        ["Risk & Compliance (project lead)", "Day-to-day counterpart; co-author of the framework", "Weekly working sessions, review of drafts", "Weekly"],
-        ["IT, Data and Security", "Inventory, architecture, security and data controls", "Interviews, control walkthroughs", "~4-6"],
-        ["Legal and Privacy (DPG)", "PDPL, contract terms, impact assessment design", "Working sessions, review of drafts", "~3-4"],
-        ["Business units (care, network, sales, finance)", "Use cases, workflows, practicality of controls", "Interviews, use-case workshops", "~5-8"],
-        ["Procurement and vendor management", "Third-party AI due diligence and terms", "Interview, review of templates", "~1-2"],
-        ["HR and Internal Audit", "Training and acceptable use; assurance model", "Interviews, review sessions", "~2"]]
-table(s, L, 1650000, CW, rows, [3.0, 4.2, 3.4, 1.3], size=9.5, rowh=470000)
-box(s, L, 5600000, CW, 560000, fill=LAV, text=[[("Our engagement principles: ", True), ("send pre-reads for every session so time is used for discussion; keep workshops short and focused; capture decisions in writing; and co-author drafts with your teams so the framework is owned from day one.", False)]], size=10, color=PLUM, align=PP_ALIGN.LEFT)
+        ["Executive sponsor / ExCo", "Direction, approvals, risk appetite", "Kick-off, steering checkpoints, approval workshop", "3"],
+        ["Risk & Compliance", "Day-to-day counterpart; co-author of the framework", "Weekly working sessions", "Weekly"],
+        ["IT, Data & Security", "Inventory, architecture, security and data controls", "Interviews, control walkthroughs", "4-6"],
+        ["Legal & Privacy (DPG)", "PDPL, contracts, impact assessment design", "Working sessions, review of drafts", "3-4"],
+        ["Business units (care, network, sales, finance)", "Use cases, workflows, practicality", "Interviews, use-case workshops", "4-6"],
+        ["Procurement & vendor management", "Third-party AI due diligence and terms", "Interview, review of templates", "1-2"],
+        ["HR & Internal Audit", "Training, acceptable use; assurance model", "Interviews, review sessions", "2"]]
+table(s, L, 1800000, CW, rows, [2.6, 3.4, 3.2, 1.2], size=10.5, rowh=440000)
+band(s, 5500000, [[("Our principles: ", True), ("pre-reads for every session; decisions captured in writing; drafts co-authored with your teams so the framework is owned from day one.", False)]], h=520000, size=11)
 
 # ====================================================================== PROJECT PLAN AND DELIVERABLES
 sep("Project Plan and\nDeliverables")
-s = head("Proposed Timeline", sub="Indicative plan: 12 weeks from mobilisation, four phases and four stage gates. Final timetable agreed at mobilisation.")
-gx = 1618488; gw = R - gx + 45720; wk = gw // 12
-for m in range(3):
-    box(s, gx + m * 4 * wk, 1630000, 4 * wk - 12000, 190000, fill=None, text=f"M{m + 1}  ·  Weeks {m * 4 + 1}-{m * 4 + 4}", size=8.5, bold=True, color=PLUM)
-for k in range(12):
-    box(s, gx + k * wk, 1830000, wk - 12000, 150000, fill=LAV, text=f"W{k + 1}", size=7, color=PLUM)
-for m in range(4):
-    ln = shp(s, RECT, gx + m * 4 * wk - 4000, 1830000, 8000, 3000000, GREYBG)
-box(s, 365760, 2010000, R - 365760, 250000, fill=PLUM)
-txt(s, 420000, 2010000, 7000000, 250000, [[("AI Governance Framework: STC Bahrain", True)]], size=10, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
-txt(s, R - 3700000, 2010000, 3650000, 250000, [[("~3 months  ·  12 weeks", True)]], size=10, color=WHITE, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
-box(s, 402336, 2340000, 1188720, 800000, fill=PLUM, text="Phases", size=10, bold=True, color=WHITE)
-bars = [("Mobilise\nWeeks 1-2", TEAL, 0, 2, 0), ("Design: Framework · WS2\nWeeks 5-10", GT, 4.5, 5.5, 0), ("Validate & hand over\nWeeks 10-12", CORAL, 10, 2, 0),
-        ("Assess · WS1\nWeeks 2-5", VIO, 1.5, 3.5, 1), ("Define: Structures · WS3\nWeeks 6-10", GOLD, 5, 5, 1)]
-for nm, col, st, du, row in bars:
-    box(s, gx + int(st * wk) + 6000, 2350000 + row * 410000, int(du * wk) - 18000, 380000, fill=col, shape=RR, radius=0.25, text=nm.split("\n"), size=8.5, bold=True, color=(WHITE if col != GOLD else INK))
-box(s, 402336, 3220000, 1188720, 250000, fill=TEAL, text="Stakeholders", size=9, bold=True, color=WHITE)
-box(s, gx, 3220000, R - gx + 45720, 250000, fill=RGBColor(0xCC, 0xEC, 0xEF), text="Stakeholder engagement: interviews, use-case workshops and weekly working sessions with Risk & Compliance throughout", size=9, bold=True, color=INK, align=PP_ALIGN.LEFT)
-box(s, 402336, 3530000, 1188720, 250000, fill=PLUM, text="PMO", size=9, bold=True, color=WHITE)
-box(s, gx, 3530000, R - gx + 45720, 250000, fill=GT, text="PMO: mobilisation and kick-off (weeks 1-2), then project governance, steering and quality assurance (continuous)", size=9, bold=True, color=WHITE, align=PP_ALIGN.LEFT)
-box(s, 402336, 3860000, 1188720, 850000, fill=PLUM, text="Gates", size=10, bold=True, color=WHITE)
-gates = [("G1  ·  Week 2", "Workplan and scope agreed", 2, 0), ("G2  ·  Week 5", "Baseline and gaps accepted", 5, 1), ("G3  ·  Week 10", "Framework and structures approved", 10, 0), ("G4  ·  Week 12", "Handover accepted", 12, 1)]
-gwid = 2150000
-for g, d_, wkn, row in gates:
-    x = min(max(gx + int(wkn * wk) - gwid // 2, gx), R - gwid + 45720); y = 3870000 + row * 440000
-    shp(s, RR, x, y, gwid, 400000, WHITE, line=GOLD, r=0.2)
-    shp(s, MSO_SHAPE.DIAMOND, x + 70000, y + 120000, 160000, 160000, GOLD)
-    txt(s, x + 280000, y, gwid - 320000, 400000, [[(g, True)], [(d_, False)]], size=8.5, color=INK, anchor=MSO_ANCHOR.MIDDLE, spacing=0)
-box(s, 402336, 4830000, 1188720, 300000, fill=PLUM, text="Project Manager", size=9, bold=True, color=WHITE)
-box(s, gx, 4830000, R - gx + 45720, 300000, fill=VIO, text="Project Manager: day-to-day delivery, planning, workshops, coordination and client interface", size=9, bold=True, color=WHITE, align=PP_ALIGN.LEFT)
-for i, (c_, t_) in enumerate([(TEAL, "Consultant team (Manager, Senior Consultant, Associate)"), (VIO, "Project Manager"), (GOLD, "Partner and Director: quality review at each stage gate")]):
-    x = [411480, 4200000, 6200000][i]
-    shp(s, OVAL, x, 5240000, 110000, 110000, c_); txt(s, x + 160000, 5190000, 3900000, 220000, t_, size=9, color=INK)
-for i, (h_, d_) in enumerate([("Start and mobilisation", "Team mobilised within one week of contract signature; kick-off with the sponsor in week 1."), ("Overlap by design", "Phases overlap so that each builds on the last: for example, the framework draft starts while the baseline is being validated."),
-                              ("Review cycles", "Two to three review cycles per key deliverable, with final approval under STC Bahrain's delegation of authority.")]):
-    x = L + i * ((CW - 2 * 120000) // 3 + 120000); w_ = (CW - 2 * 120000) // 3
-    strip(s, x, 5520000, w_, 260000, h_, [PLUM, GT, TEAL][i], size=10)
-    shp(s, RECT, x, 5780000, w_, 520000, GREYBG); txt(s, x + 60000, 5800000, w_ - 120000, 490000, d_, size=9, color=INK)
+s = hd("Proposed Timeline", bg=MIST, sub="Indicative eight-week (two-month) plan with four stage gates. Final timetable agreed at mobilisation.")
+gx = L + 2500000; gw = CW - 2500000; wk = gw // 8
+for m in range(2):
+    box(s, gx + m * 4 * wk, 1560000, 4 * wk - 15000, 220000, fill=GT, text=f"Month {m + 1}", size=10, bold=True, color=WHITE)
+for k in range(8):
+    box(s, gx + k * wk, 1800000, wk - 15000, 280000, fill=PLUM2 if k % 2 == 0 else VIO, text=f"W{k + 1}", size=10, bold=True, color=WHITE)
+bars = [("Phase 1  Mobilise", TEAL, 0, 1), ("Phase 2  Assess (WS1)", VIO, 1, 3), ("Phase 3  Design: framework (WS2)", GT, 3, 4), ("Phase 3  Design: structures (WS3)", GT, 4, 3), ("Phase 4  Validate & hand over", CORAL, 6, 2),
+        ("Stakeholder engagement", GOLD, 0, 8), ("PMO and quality assurance", LAV, 0, 8)]
+for i, (nm, col, st, du) in enumerate(bars):
+    y = 2170000 + i * 480000
+    txt(s, L, y, 2450000, 400000, [[(nm, True)]], size=10.5, color=PLUM2, anchor=MSO_ANCHOR.MIDDLE)
+    shp(s, RECT, gx, y + 410000, gw, 8000, LAV)
+    shp(s, RR, gx + int(st * wk) + 10000, y + 60000, int(du * wk) - 35000, 290000, col, r=0.4)
+gates = [("G1", "Workplan agreed", 1), ("G2", "Baseline accepted", 4), ("G3", "Framework accepted", 7), ("G4", "Handover complete", 8)]
+y = 2170000 + 7 * 480000
+txt(s, L, y, 2450000, 400000, [[("Stage gates", True)]], size=10.5, color=PLUM2, anchor=MSO_ANCHOR.MIDDLE)
+for g, nm, wkn in gates:
+    xx = gx + int(wkn * wk) - 150000
+    shp(s, MSO_SHAPE.DIAMOND, xx, y + 60000, 300000, 300000, GOLD)
+    row_off = 370000 if g in ("G1", "G3") else 560000
+    txt(s, min(xx - 750000, R - 1800000), y + row_off, 1800000, 200000, [[(f"{g}  {nm}  (W{wkn})", False)]], size=8.5, color=GREY2, align=PP_ALIGN.CENTER if wkn < 8 else PP_ALIGN.RIGHT)
 
-# ---------------------------------------------------------------- deliverables table
-s = head("Our Deliverables", sub="Twelve deliverables cover the three workstreams. All are provided as editable Word, Excel and PowerPoint files and become STC Bahrain's property. Each key deliverable goes through two to three review cycles.")
-DEL = [("D1", "Current-State AI Governance Assessment Report", "WS1", "Word / PPT"), ("D2", "AI Inventory and Use-Case Baseline", "WS1", "Excel"), ("D3", "Gap Analysis and Priority Recommendations", "WS1", "Word / Excel"),
-       ("D4", "AI Governance Framework", "WS2", "Word / PPT"), ("D5", "AI Governance Policy, Principles and Acceptable Use", "WS2", "Word"), ("D6", "AI Risk Tiering and Impact Assessment Methodology", "WS2", "Word / Excel"),
-       ("D7", "Control Requirements and Standards Alignment Map", "WS2", "Excel / Word"), ("D8", "Use-Case Intake, Approval and Monitoring Procedures", "WS2", "Word / Excel"), ("D9", "Governance Structure and Committee Charters", "WS3", "Word"),
-       ("D10", "Roles, Responsibilities (RACI) and Oversight Requirements", "WS3", "Excel / Word"), ("D11", "Reporting and Escalation Model with KRIs", "WS3", "Word / PPT"), ("D12", "Implementation Roadmap and Handover Pack", "WS3", "PPT / Word")]
-SAMPLE_OF = {"D1": 2, "D7": 2, "D4": 1, "D5": 1, "D6": 3, "D2": 3, "D10": 4, "D11": 4}
-hw = (CW - 150000) // 2; DEL_TABLES = []
-for k in range(2):
-    rows = [["ID", "Deliverable", "WS", "Format", "Sample"]] + [[d[0], d[1], d[2], d[3], "-"] for d in DEL[k * 6:(k + 1) * 6]]
-    DEL_TABLES.append(table(s, L + k * (hw + 150000), 1850000, hw, rows, [0.6, 4.4, 0.7, 1.4, 0.9], size=9.5, rowh=520000))
-note(s, 5640000, "Illustrative samples of eight of the deliverables follow in the next section. Samples use fictitious data and are blurred for confidentiality.")
-DEL_SLIDE = s
-
+s = hd("Our Deliverables", bg=WHITE, sub="Six deliverables across the three workstreams, provided as editable Word, Excel and PowerPoint files that become STC Bahrain's property.")
+DEL = [("D1", "Current-State AI Governance Assessment Report", ["Maturity by domain, findings and evidence", "Gap analysis and priority recommendations"], "Word / PPT", "WS1  Assess", TEAL),
+       ("D2", "AI Inventory and Use-Case Baseline", ["AI in use or planned, including AI in vendor tools", "Owner, data, vendor and status for each use case"], "Excel", "WS1  Assess", TEAL),
+       ("D3", "AI Governance Framework (Principles, Components, Mapping)", ["D3.1  AI governance policy, principles and acceptable use", "D3.2  Control requirements and standards alignment map"], "Word / Excel", "WS2  Develop", VIO),
+       ("D4", "Governance Structure and Roles, Responsibilities (RACI)", ["Committee, AI office and links to Group", "RACI across the three lines and charters"], "Excel / Word", "WS3  Define", CORAL),
+       ("D5", "AI Risk Tiering and Impact Assessment Methodology", ["Tier criteria, scoring and assessment templates", "D5.1  Use-case intake, approval and monitoring procedures"], "Word / Excel", "WS2  Develop", VIO),
+       ("D6", "Reporting and Escalation Model with KRIs", ["KRIs, thresholds and escalation triggers", "Committee and ExCo dashboard and reporting calendar"], "Word / PPT / Excel", "WS3  Define", CORAL)]
+dw3 = (CW - 2 * 130000) // 3
+for i, (did, t_, subs, fmt, wsn, col) in enumerate(DEL):
+    x = L + (i % 3) * (dw3 + 130000); y = 1750000 + (i // 3) * 2170000
+    shp(s, RR, x, y, dw3, 2050000, WHITE, line=LAV, r=0.05); shp(s, RECT, x, y, dw3, 70000, col)
+    pill(s, x + 130000, y + 170000, 640000, 290000, did, col, size=11)
+    pill(s, x + 850000, y + 170000, dw3 - 980000, 290000, wsn + "  ·  " + fmt, LAV, color=GT, size=9)
+    txt(s, x + 130000, y + 540000, dw3 - 260000, 640000, [[(t_, True)]], size=12.5, color=PLUM2)
+    txt(s, x + 130000, y + 1200000, dw3 - 260000, 820000, subs, size=10.5, bullet=True, spacing=3, color=GREY2)
+txt(s, L, 6100000, CW, 260000, [[("Illustrative samples of each deliverable follow. They use fictitious data and are blurred for confidentiality.", False)]], size=10, color=GREY2)
 
 # ---------------------------------------------------------------- sample deliverables
 TMP = os.path.join(os.path.dirname(os.path.abspath(OUT)) or ".", "_blur"); os.makedirs(TMP, exist_ok=True)
@@ -451,39 +430,44 @@ def blurred(name):
 
 
 def sample(n, sub, imgs, snaps):
-    s = head("Sample Deliverables (Illustrative)", f"({n}/4)", sub)
+    s = head("Sample Deliverables (Illustrative)", f"({n}/5)", sub)
     SAMPLE_SLIDES.append(s)
-    bw, bh = 3291840, 4279392
-    for (bx, by), name in zip([(411480, 1783080), (3840480, 1783080)], imgs):
+    bw, bh = 3560000, 4300000
+    for (bx, by), name in zip([(411480, 1740000), (4040000, 1740000)], imgs):
         p, (iw, ih) = blurred(name)
-        sc = min(bw / iw, bh / ih); w = int(iw * sc); h = int(ih * sc)
-        x = bx + (bw - w) // 2; y = by + (bh - h) // 2
-        pic = s.shapes.add_picture(p, Emu(x), Emu(y), Emu(w), Emu(h)); pic.line.color.rgb = LAV; pic.line.width = Pt(1)
-        st = clone(SRC[29], "TextBox 8", s); st.left = x + w // 2 - st.width // 2; st.top = y + h // 2 - st.height // 2
-    box(s, 7315200, 1783080, 4462272, 292608, fill=PLUM, text="Deliverable Snapshot", size=12.5, bold=True, color=WHITE)
+        sc_ = min(bw / iw, bh / ih); w_ = int(iw * sc_); h_ = int(ih * sc_)
+        x = bx + (bw - w_) // 2; y = by + (bh - h_) // 2
+        pic = s.shapes.add_picture(p, Emu(x), Emu(y), Emu(w_), Emu(h_)); pic.line.color.rgb = LAV; pic.line.width = Pt(1)
+        st = clone(SRC[29], "TextBox 8", s); st.left = x + w_ // 2 - st.width // 2; st.top = y + h_ // 2 - st.height // 2
+    box(s, 7750000, 1740000, 4027472, 292608, fill=PLUM, text="Deliverable Snapshot", size=12.5, bold=True, color=WHITE)
+    n_ = len(snaps); pitch = 3900000 // n_
     for i, (ic, t_, d_) in enumerate(snaps):
-        y = 2176272 + i * 950000
-        shp(s, RR, 7772400, y, 4005072, 830000, GREYBG, r=0.12)
-        icon(s, ic, 7315200, y + 140000, 548640, fill=ACC[i % 5])
-        txt(s, 7990000, y + 20000, 3700000, 790000, [[(t_ + ": ", True), (d_, False)]], size=10, color=INK, anchor=MSO_ANCHOR.MIDDLE)
+        y = 2133000 + i * pitch
+        shp(s, RR, 8120000, y, 3657472, pitch - 120000, GREYBG, r=0.12)
+        icon(s, ic, 7750000, y + (pitch - 120000 - 548640) // 2, 548640, fill=ACC[i % 5])
+        txt(s, 8330000, y + 20000, 3380000, pitch - 160000, [[(t_ + ": ", True), (d_, False)]], size=10, color=INK, anchor=MSO_ANCHOR.MIDDLE)
 
 
-sample(1, "Illustrative extracts of the AI Governance Policy (Word) and the AI Governance Framework document (Word). Blurred for confidentiality; final content is tailored to STC Bahrain and developed with its teams.",
-       ["s1_policy", "s1_framework"],
-       [("ic_docs", "AI Governance Policy (D5)", "Board-level mandate, principles, scope, policy statements and roles."), ("ic_check", "Acceptable Use Standard (D5)", "Clear dos and don'ts for staff using AI tools."),
-        ("ic_org", "AI Governance Framework (D4)", "Principles and components on a page, and how they map to standards."), ("ic_gears", "Procedures (D8)", "Intake, approval and monitoring workflow with forms and registers.")])
-sample(2, "Illustrative extracts of the current-state maturity scorecard and the control requirements and standards alignment map (Excel). Fictitious data; blurred for confidentiality.",
-       ["s2_maturity", "s2_alignment"],
-       [("ic_doccheck", "Current-State Assessment (D1)", "Maturity by domain, current versus target, with observations and evidence."), ("ic_risk", "Gap Analysis (D3)", "Prioritised gaps with impact, effort and dependencies."),
-        ("ic_layers", "Standards Alignment Map (D7)", "Each control requirement traced to ISO/IEC 42001, NIST AI RMF, EU AI Act and PDPL."), ("ic_data", "AI Inventory Baseline (D2)", "Register of AI in use or planned, including AI in vendor tools.")])
-sample(3, "Illustrative extracts of the AI risk tiering matrix and the AI use-case register (Excel). Fictitious data; blurred for confidentiality.",
-       ["s3_tiering", "s3_register"],
-       [("ic_risk", "Risk Tiering Methodology (D6)", "Heat map, tier criteria, approval levels and screening questions."), ("ic_search", "Impact Assessment (D6)", "Structured risk and privacy impact assessment by tier."),
-        ("ic_data", "AI Use-Case Register (D2, D8)", "Single inventory with owner, tier, status and review date."), ("ic_gears", "Control Requirements (D7)", "Controls each tier must meet, traced to the standards.")])
-sample(4, "Illustrative extracts of the RACI matrix and the AI governance dashboard for the committee and ExCo (Excel). Fictitious data; blurred for confidentiality.",
-       ["s4_raci", "s4_dashboard"],
-       [("ic_org", "Governance Structure (D9)", "Operating structure, committee charters, membership, authority and cadence."), ("ic_people", "RACI and Oversight (D10)", "Who is responsible, accountable, consulted and informed, by AI activity."),
-        ("ic_eye", "Reporting Model (D11)", "KRIs, thresholds, escalation and the committee and ExCo dashboard."), ("ic_bulb", "Roadmap and Handover (D12)", "Sequenced actions and the operating calendar to embed the framework.")])
+sample(1, "Illustrative extracts of the Current-State Assessment Report (Word) and its maturity scorecard (Excel). Fictitious data; blurred for confidentiality.",
+       ["s5_report", "s2_maturity"],
+       [("ic_doccheck", "D1 Assessment report", "Executive summary, maturity by domain, key findings and priority recommendations."), ("ic_risk", "D1 Maturity scorecard", "Control-level scores, current versus target and gap rating."),
+        ("ic_check", "Review", "Findings validated with the sponsor and Risk and Compliance before the baseline is final.")])
+sample(2, "Illustrative extracts of the AI inventory and use-case register (Excel) and the AI Governance Framework document (Word). Fictitious data; blurred for confidentiality.",
+       ["s3_register", "s1_framework"],
+       [("ic_data", "D2 AI inventory and register", "Single register with owner, vendor, personal data, risk tier, status and next review date."), ("ic_org", "D3 AI governance framework", "Principles and components on a page, and how they fit together."),
+        ("ic_search", "How it is built", "Inventory from documents, interviews and vendor review; framework co-designed with STC Bahrain teams.")])
+sample(3, "Illustrative extracts of the AI Governance Policy (Word) and the control requirements and standards alignment map (Excel). Fictitious data; blurred for confidentiality.",
+       ["s1_policy", "s2_alignment"],
+       [("ic_docs", "D3.1 Policy, principles and acceptable use", "Board-level mandate, policy statements, roles and exceptions."), ("ic_layers", "D3.2 Control requirements and alignment map", "Each requirement traced to ISO/IEC 42001, NIST AI RMF, EU AI Act and PDPL, by risk tier."),
+        ("ic_check", "Format", "Editable Word and Excel files that STC Bahrain owns and maintains.")])
+sample(4, "Illustrative extracts of the roles and responsibilities (RACI) matrix and the AI risk tiering matrix (Excel). Fictitious data; blurred for confidentiality.",
+       ["s4_raci", "s3_tiering"],
+       [("ic_people", "D4 Governance structure and RACI", "Who is responsible, accountable, consulted and informed for each AI activity, plus committee charters."), ("ic_risk", "D5 Risk tiering and impact assessment", "Heat map, tier criteria, approval levels and screening questions."),
+        ("ic_gears", "Proportionate by design", "Light governance for low-risk AI and rigorous review for high and critical use.")])
+sample(5, "Illustrative extracts of the intake, approval and monitoring procedure (Word) and the AI governance dashboard (Excel). Fictitious data; blurred for confidentiality.",
+       ["s5_procedure", "s4_dashboard"],
+       [("ic_gears", "D5.1 Intake, approval and monitoring procedure", "Seven-step workflow with owners, outputs and approval by tier."), ("ic_eye", "D6 Reporting and escalation model", "KRIs, thresholds, status and trend for the committee and ExCo."),
+        ("ic_bulb", "Operating calendar", "Reporting dates and review cycles that embed the framework.")])
 
 # ====================================================================== ENGAGEMENT TEAM, CREDENTIALS, ABOUT, CLOSING
 sep("Our Engagement\nTeam")
@@ -519,13 +503,6 @@ entries = [("Our commitment", pos[id(SRC[2])]), ("Executive Summary", pos[id(SEP
 for r, (t_, n_) in enumerate(entries):
     for c, v in ((0, t_), (1, str(n_))):
         p = tbl.cell(r, c).text_frame.paragraphs[0]; setpara(p, v)
-# sample slide references on the deliverables slide
-for k in range(2):
-    t = DEL_TABLES[k]
-    for r in range(1, 7):
-        did = t.cell(r, 0).text_frame.text
-        if did in SAMPLE_OF: setpara(t.cell(r, 4).text_frame.paragraphs[0], str(pos[id(SAMPLE_SLIDES[SAMPLE_OF[did] - 1])]))
-
 # ---------------------------------------------------------------- finish: order, drop, rebrand footers
 lst = prs.slides._sldIdLst
 by_part = {}
