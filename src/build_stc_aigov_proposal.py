@@ -338,7 +338,7 @@ for i, (h_, d_, col) in enumerate(runs):
 sep("Our Methodology")
 
 
-SMP = {"D1": [2], "D2": [3], "D3": [1], "D3.1": [1], "D3.2": [2], "D4": [4], "D5": [3], "D6": [4]}   # sample slide (1-4) that illustrates each deliverable
+SMP = {"D1": [1, 3], "D2": [4], "D3": [2], "D3.1": [2], "D3.2": [3], "D4": [5], "D5": [4], "D6": [5]}   # sample slide (1-5) that illustrates each deliverable
 SAMPLE_REFS = []
 
 
@@ -457,12 +457,12 @@ for i, (h_, d_) in enumerate([("Start and mobilisation", "Team mobilised within 
 
 # ---------------------------------------------------------------- deliverables (cards)
 s = head("Our Deliverables", sub="Six deliverables, with their components, cover the three workstreams. All are provided as editable Word, Excel and PowerPoint files and become STC Bahrain's property. Each key deliverable goes through two to three review cycles.")
-DEL = [("D1", "Current-State AI Governance Assessment Report", "WS1", "Word / PPT", [], "ic_doccheck", TEAL, [2]),
-       ("D2", "AI Inventory and Use-Case Baseline", "WS1", "Excel", [], "ic_data", VIO, [3]),
-       ("D3", "AI Governance Framework (principles, components, mapping)", "WS2", "Word / PPT", [("D3.1", "AI governance policy, principles and acceptable use"), ("D3.2", "Control requirements and standards alignment map")], "ic_org", GT, [1]),
-       ("D4", "Governance Structure and Roles, Responsibilities (RACI)", "WS3", "Excel / Word", [], "ic_people", CORAL, [4]),
-       ("D5", "AI Risk Tiering and Impact Assessment Methodology", "WS2", "Word / Excel", [("D5.1", "Use-case intake, approval and monitoring procedures")], "ic_risk", GOLD, [3]),
-       ("D6", "Reporting and Escalation Model with KRIs", "WS3", "Word / PPT", [], "ic_eye", TEAL, [4])]
+DEL = [("D1", "Current-State AI Governance Assessment Report", "WS1", "Word / PPT", [], "ic_doccheck", TEAL, [1, 3]),
+       ("D2", "AI Inventory and Use-Case Baseline", "WS1", "Excel", [], "ic_data", VIO, [4]),
+       ("D3", "AI Governance Framework (principles, components, mapping)", "WS2", "Word / PPT", [("D3.1", "AI governance policy, principles and acceptable use"), ("D3.2", "Control requirements and standards alignment map")], "ic_org", GT, [2]),
+       ("D4", "Governance Structure and Roles, Responsibilities (RACI)", "WS3", "Excel / Word", [], "ic_people", CORAL, [5]),
+       ("D5", "AI Risk Tiering and Impact Assessment Methodology", "WS2", "Word / Excel", [("D5.1", "Use-case intake, approval and monitoring procedures")], "ic_risk", GOLD, [4]),
+       ("D6", "Reporting and Escalation Model with KRIs", "WS3", "Word / PPT", [], "ic_eye", TEAL, [5])]
 dcw = (CW - 2 * 140000) // 3; dch = 2200000; DEL_REFS = []
 for i, (did, title, wsn, fmt, subs, ic, col, smp) in enumerate(DEL):
     x = L + (i % 3) * (dcw + 140000); y = 1800000 + (i // 3) * (dch + 100000)
@@ -492,14 +492,17 @@ def blurred(name):
     im.filter(ImageFilter.GaussianBlur(3.2)).save(out); return out, im.size
 
 
-def sample(n, sub, imgs, snaps):
-    s = head("Sample Deliverables (Illustrative)", f"({n}/4)", sub)
+def sample(n, sub, imgs, snaps, caps=None):
+    s = head("Sample Deliverables (Illustrative)", f"({n}/5)", sub)
     SAMPLE_SLIDES.append(s)
-    bw, bh = 3291840, 4279392
-    for (bx, by), name in zip([(411480, 1783080), (3840480, 1783080)], imgs):
+    three = len(imgs) == 3
+    bw, bh = (2170000, 4279392) if three else (3291840, 4279392)
+    slots = [(411480 + k * 2270000, 1783080) for k in range(3)] if three else [(411480, 1783080), (3840480, 1783080)]
+    for k, ((bx, by), name) in enumerate(zip(slots, imgs)):
         p, (iw, ih) = blurred(name)
         sc = min(bw / iw, bh / ih); w = int(iw * sc); h = int(ih * sc)
-        x = bx + (bw - w) // 2; y = by + (bh - h) // 2
+        x = bx + (bw - w) // 2; y = by + 60000 if three else by + (bh - h) // 2
+        if caps: txt(s, bx, y + h + 90000, bw, 420000, [[(caps[k], True)]], size=10, color=GT, align=PP_ALIGN.CENTER)
         pic = s.shapes.add_picture(p, Emu(x), Emu(y), Emu(w), Emu(h)); pic.line.color.rgb = LAV; pic.line.width = Pt(1)
         st = clone(SRC[29], "TextBox 8", s); st.left = x + w // 2 - st.width // 2; st.top = y + h // 2 - st.height // 2
     box(s, 7315200, 1783080, 4462272, 292608, fill=PLUM, text="Deliverable Snapshot", size=12.5, bold=True, color=WHITE)
@@ -510,19 +513,24 @@ def sample(n, sub, imgs, snaps):
         txt(s, 7990000, y + 20000, 3700000, 790000, [[(t_ + ": ", True), (d_, False)]], size=10, color=INK, anchor=MSO_ANCHOR.MIDDLE)
 
 
-sample(1, "Illustrative extracts of the AI Governance Policy (Word) and the AI Governance Framework document (Word). Blurred for confidentiality; final content is tailored to STC Bahrain and developed with its teams.",
+sample(1, "Illustrative pages of the AI Readiness & Risk Assessment report produced during the current-state assessment, from a sample with illustrative answers. Blurred for confidentiality.",
+       ["s0_p1", "s0_p2", "s0_p5"],
+       [("ic_doccheck", "Readiness Assessment Report (D1)", "Executive summary, overall readiness, maturity level and the pathway on the AI adoption maturity curve."), ("ic_layers", "Readiness by Domain (D1)", "Scores and maturity across six domains, with what is at risk if a domain is not strengthened."),
+        ("ic_risk", "AI Use and Inherent Risk Profile (D1)", "Risk tier from how AI is used and what it affects, combined into the overall AI risk exposure."), ("ic_target", "Priorities and Roadmap (D1)", "Top-5 priority actions and a suggested roadmap by horizon, tied to the gaps found.")],
+       caps=["Page 1 - Executive summary & maturity curve", "Page 2 - Readiness by domain", "Page 5 - Priorities & roadmap"])
+sample(2, "Illustrative extracts of the AI Governance Policy (Word) and the AI Governance Framework document (Word). Blurred for confidentiality; final content is tailored to STC Bahrain and developed with its teams.",
        ["s1_policy", "s1_framework"],
        [("ic_docs", "AI Governance Policy (D3.1)", "Board-level mandate, principles, scope, policy statements and roles."), ("ic_check", "Acceptable Use Standard (D3.1)", "Clear dos and don'ts for staff using AI tools."),
         ("ic_org", "AI Governance Framework (D3)", "Principles and components on a page, and how they map to standards."), ("ic_gears", "Procedures (D5.1)", "Intake, approval and monitoring workflow with forms and registers.")])
-sample(2, "Illustrative extracts of the current-state maturity scorecard and the control requirements and standards alignment map (Excel). Fictitious data; blurred for confidentiality.",
+sample(3, "Illustrative extracts of the current-state maturity scorecard and the control requirements and standards alignment map (Excel). Fictitious data; blurred for confidentiality.",
        ["s2_maturity", "s2_alignment"],
        [("ic_doccheck", "Current-State Assessment (D1)", "Maturity by domain, current versus target, with observations and evidence."), ("ic_risk", "Gaps and Priorities (D1)", "Prioritised gaps with impact, effort and dependencies."),
         ("ic_layers", "Standards Alignment Map (D3.2)", "Each control requirement traced to ISO/IEC 42001, NIST AI RMF, EU AI Act and PDPL."), ("ic_data", "AI Inventory Baseline (D2)", "Register of AI in use or planned, including AI in vendor tools.")])
-sample(3, "Illustrative extracts of the AI risk tiering matrix and the AI use-case register (Excel). Fictitious data; blurred for confidentiality.",
+sample(4, "Illustrative extracts of the AI risk tiering matrix and the AI use-case register (Excel). Fictitious data; blurred for confidentiality.",
        ["s3_tiering", "s3_register"],
        [("ic_risk", "Risk Tiering Methodology (D5)", "Heat map, tier criteria, approval levels and screening questions."), ("ic_search", "Impact Assessment (D5)", "Structured risk and privacy impact assessment by tier."),
         ("ic_data", "AI Use-Case Register (D2, D5.1)", "Single inventory with owner, tier, status and review date."), ("ic_gears", "Control Requirements (D3.2)", "Controls each tier must meet, traced to the standards.")])
-sample(4, "Illustrative extracts of the RACI matrix and the AI governance dashboard for the committee and ExCo (Excel). Fictitious data; blurred for confidentiality.",
+sample(5, "Illustrative extracts of the RACI matrix and the AI governance dashboard for the committee and ExCo (Excel). Fictitious data; blurred for confidentiality.",
        ["s4_raci", "s4_dashboard"],
        [("ic_org", "Governance Structure (D4)", "Operating structure, committee charters, membership, authority and cadence."), ("ic_people", "RACI and Oversight (D4)", "Who is responsible, accountable, consulted and informed, by AI activity."),
         ("ic_eye", "Reporting Model (D6)", "KRIs, thresholds and the committee and ExCo dashboard."), ("ic_gears", "Escalation Model (D6)", "Thresholds and escalation routes from KRIs to the committee and ExCo.")])
@@ -563,7 +571,7 @@ for r, (t_, n_) in enumerate(entries):
         p = tbl.cell(r, c).text_frame.paragraphs[0]; setpara(p, v)
 for ref, smp in SAMPLE_REFS:
     nums = [pos[id(SAMPLE_SLIDES[n - 1])] for n in smp]
-    ref.text_frame.paragraphs[0].runs[0].text = "Sample: see slide " + " and ".join(str(n) for n in nums)
+    ref.text_frame.paragraphs[0].runs[0].text = ("Sample: see slide " if len(nums) < 2 else "Samples: see slides ") + " and ".join(str(n) for n in nums)
 # sample slide references on the deliverables slide
 for ref, smp in DEL_REFS:
     nums = [pos[id(SAMPLE_SLIDES[n - 1])] for n in smp]
