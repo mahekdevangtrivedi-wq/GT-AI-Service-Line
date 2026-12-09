@@ -158,6 +158,13 @@ def icon(s, name, x, y, d, fill=None):
     return s.shapes.add_picture(os.path.join(ASSETS, name + ".png"), Emu(x + pad), Emu(y + pad), width=Emu(d - 2 * pad), height=Emu(d - 2 * pad))
 
 
+def wicon(s, name, x, y, d):
+    """Light line symbol on a dark panel: white icon inside a white outline ring (no filled circle)."""
+    ring = box(s, x, y, d, d, fill=None, shape=OVAL, line=WHITE); ring.line.width = Pt(2)
+    pad = int(d * 0.2)
+    return s.shapes.add_picture(os.path.join(ASSETS, name + ".png"), Emu(x + pad), Emu(y + pad), width=Emu(d - 2 * pad), height=Emu(d - 2 * pad))
+
+
 def strip(s, x, y, w, h, text, fill=PLUM, size=11, align=PP_ALIGN.LEFT):
     return box(s, x, y, w, h, fill=fill, text=text, size=size, bold=True, color=WHITE, align=align)
 
@@ -216,7 +223,7 @@ ORDER.append(s)
 sep("Executive\nSummary")
 s = head("Executive Summary", "(1/3)")
 shp(s, RR, L, 1300000, CW, 780000, GT, r=0.12)
-icon(s, "ic_org", L + 150000, 1425000, 530000, fill=TEAL)
+wicon(s, "ic_org", L + 150000, 1425000, 530000)
 txt(s, L + 850000, 1300000, CW - 1050000, 780000, [[("STC Bahrain (stc BH) is a telecommunications operator in the Kingdom of Bahrain, regulated by the Telecommunications Regulatory Authority (TRA). This engagement will assess its existing AI-related controls and oversight, develop an AI governance framework aligned with international standards and regulatory expectations, and define the governance structures, roles and oversight for AI initiatives and solutions.", True)]], size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 
 
@@ -229,7 +236,7 @@ y1, h1 = 2160000, 2450000
 wA, wB = 2350000, 1700000; wC = CW - wA - wB - 2 * 80000
 xA, xB, xC = L, L + wA + 80000, L + wA + wB + 160000
 panel(xA, y1, wA, h1, "Organisation")
-icon(s, "ic_org", xA + 200000, y1 + 520000, 560000, fill=TEAL)
+wicon(s, "ic_org", xA + 200000, y1 + 520000, 560000)
 txt(s, xA + 850000, y1 + 480000, wA - 900000, 700000, [[("HQ", True)], [("Kingdom of Bahrain", False)]], size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE, spacing=0)
 txt(s, xA + 80000, y1 + 1250000, wA - 160000, 1150000, ["Led by the CEO, with the CEO Office and ten functional units", "Board committees: Audit; Executive; Nomination, Remuneration and Governance"], size=9.5, bullet=True, spacing=4, color=WHITE)
 panel(xB, y1, wB, h1, "Footprint")
@@ -260,7 +267,7 @@ wD = 4500000; wE = CW - wD - 80000; xE = L + wD + 80000
 panel(L, y2, wD, h2, "Existing Governance Foundation", tw=3500000)
 for k, (ic_, t_) in enumerate([("ic_docs", "Data Governance Policy (July 2024) and Steering Committee"), ("ic_data", "Data owner, steward, custodian and quality analyst roles")]):
     yy = y2 + 420000 + k * 450000
-    icon(s, ic_, L + 120000, yy, 380000, fill=TEAL)
+    wicon(s, ic_, L + 120000, yy, 380000)
     txt(s, L + 600000, yy - 20000, wD - 700000, 420000, [[(t_, True)]], size=9.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 panel(xE, y2, wE, h2, "Key Considerations", tw=3000000)
 kc = ["AI is entering customer care, network operations, fraud and revenue assurance, and vendor platforms",
@@ -279,7 +286,7 @@ for sh_ in list(s.shapes)[-1:]: pass
 
 s = head("Executive Summary", "(2/3)")
 shp(s, RR, L, 1330000, CW, 700000, PLUM, r=0.1)
-icon(s, "ic_org", L + 150000, 1425000, 510000, fill=TEAL)
+wicon(s, "ic_org", L + 150000, 1425000, 510000)
 txt(s, L + 820000, 1330000, CW - 1000000, 700000, [[("STC Bahrain (stc BH) is a telecommunications operator in the Kingdom of Bahrain, regulated by the Telecommunications Regulatory Authority (TRA). Led by the CEO, it is organised into ten functional units plus the CEO Office. Its customer, network, billing and enterprise systems serve consumer, business and wholesale customers, and many process personal data.", True)]], size=10.5, color=WHITE, anchor=MSO_ANCHOR.MIDDLE)
 box(s, L, 2110000, 4300000, 250000, fill=LAV, shape=RR, radius=0.5, text="Functional units and departments in scope", size=10.5, bold=True, color=PLUM)
 SECT = [("Strategy & Regulatory", PLUM, ["Legal & Regulatory Affairs", "Strategy Planning & Management", "Corporate CEX Performance"]),
