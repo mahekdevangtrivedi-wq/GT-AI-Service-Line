@@ -124,6 +124,9 @@ for tab, (y, h, lab) in zip(tabs, ROW):
     tab.left = Emu(70000); tab.width = Emu(280000); tab.top = Emu(y); tab.height = Emu(h)
     setpara(tab.text_frame.paragraphs[0], lab)
     for r in tab.text_frame.paragraphs[0].runs: r.font.size = Pt(8); r.font.bold = True
+TAB_FILL = [PLUM, GT, VIO]
+for tab, col in zip(tabs, TAB_FILL):
+    tab.fill.solid(); tab.fill.fore_color.rgb = col; tab.line.fill.background(); tab.shadow.inherit = False
 
 
 def rect(x, y, w, h, fill, shape=MSO_SHAPE.RECTANGLE):
