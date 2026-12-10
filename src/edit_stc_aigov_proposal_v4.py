@@ -119,7 +119,7 @@ ap = by_title("Our Detailed Approach")
 for sh in list(ap.shapes):
     if sh.shape_type == 6 or (sh.has_text_frame and sh.text_frame.text.strip() == "Current State Assessment"): sh._element.getparent().remove(sh._element)
 tabs = [sh for sh in ap.shapes if sh.has_text_frame and sh.text_frame.text.startswith("Phase")]
-ROW = [(1200000, 1690000, "Phase 1 - Assess (Weeks 1-2)"), (3000000, 1690000, "Phase 2 - Design (Weeks 3-6)"), (4800000, 1420000, "Phase 3 - Validate & Handover (2-3 days)")]
+ROW = [(1180000, 1700000, "Phase 1 - Assess (Weeks 1-2)"), (3000000, 1700000, "Phase 2 - Design (Weeks 3-6)"), (4820000, 1350000, "Phase 3 - Validate & Handover (2-3 days)")]
 for tab, (y, h, lab) in zip(tabs, ROW):
     tab.left = Emu(70000); tab.width = Emu(280000); tab.top = Emu(y); tab.height = Emu(h)
     setpara(tab.text_frame.paragraphs[0], lab)
@@ -138,14 +138,14 @@ def label(x, y, w, h, text, size, bold, color, anchor=MSO_ANCHOR.MIDDLE, align=P
     return tb
 
 
-def bullets(x, y, w, h, items, size=9):
+def bullets(x, y, w, h, items, size=9.5):
     tb = ap.shapes.add_textbox(Emu(x), Emu(y), Emu(w), Emu(h)); tf = tb.text_frame; tf.word_wrap = True
-    tf.margin_left = tf.margin_right = Emu(50000); tf.margin_top = Emu(30000)
+    tf.margin_left = tf.margin_right = Emu(50000); tf.margin_top = Emu(40000)
     for i, it in enumerate(items):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.space_after = Pt(2)
+        p.space_after = Pt(4)
         pPr = p._p.get_or_add_pPr(); pPr.set("marL", "150000"); pPr.set("indent", "-150000")
-        etree.SubElement(pPr, qn("a:buFont")).set("typeface", "Arial"); etree.SubElement(pPr, qn("a:buChar")).set("char", "•")
+        etree.SubElement(pPr, qn("a:buFont")).set("typeface", "Arial"); etree.SubElement(pPr, qn("a:buChar")).set("char", "\u2022")
         r = p.add_run(); r.text = it; r.font.name = "Arial"; r.font.size = Pt(size); r.font.color.rgb = INK
     return tb
 
@@ -154,30 +154,33 @@ L0 = 411480; CWD = 11365992; PW = 3721997; PX = [411480, 4233477, 8055474]; HC =
 CHEV = [PLUM, GT, VIO, TEAL, GOLD, CORAL]
 
 
-def row(y, steps, panels, body_h, chev_cols=None):
-    n = len(steps); ov = 60000; cw_ = (CWD + (n - 1) * ov) // n
-    for i, st in enumerate(steps):
-        shp_ = rect(L0 + i * (cw_ - ov), y, cw_, 270000, (chev_cols or CHEV)[i % 6], MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON)
-        tf = shp_.text_frame; tf.margin_left = tf.margin_right = Emu(20000); tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = st; r.font.name = "Arial"; r.font.size = Pt(9.5); r.font.bold = True; r.font.color.rgb = WHITE
-    hy = y + 320000
+def row(y, heading, steps, panels, body_h):
+    label(L0, y, CWD, 230000, heading, 11, True, PLUM, margin=0)
+    y += 250000
+    if steps:
+        n = len(steps); ov = 60000; cw_ = (CWD + (n - 1) * ov) // n
+        for i, st in enumerate(steps):
+            shp_ = rect(L0 + i * (cw_ - ov), y, cw_, 260000, CHEV[i % 6], MSO_SHAPE.PENTAGON if i == 0 else MSO_SHAPE.CHEVRON)
+            tf = shp_.text_frame; tf.margin_left = tf.margin_right = Emu(20000); tf.word_wrap = True; tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+            p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER; r = p.add_run(); r.text = st; r.font.name = "Arial"; r.font.size = Pt(9.5); r.font.bold = True; r.font.color.rgb = WHITE
+        y += 310000
     for i, (hd, pts) in enumerate(panels):
-        rect(PX[i], hy, PW, 250000, HC[i])
-        label(PX[i] + 40000, hy, PW - 80000, 250000, hd, 10, True, WHITE)
-        rect(PX[i], hy + 250000, PW, body_h, MIST)
-        bullets(PX[i] + 10000, hy + 280000, PW - 20000, body_h - 40000, pts)
+        rect(PX[i], y, PW, 250000, HC[i])
+        label(PX[i] + 40000, y, PW - 80000, 250000, hd, 10, True, WHITE)
+        rect(PX[i], y + 250000, PW, body_h, MIST)
+        bullets(PX[i] + 10000, y + 270000, PW - 20000, body_h - 30000, pts)
 
 
-row(1200000, ["Document review", "Stakeholder interviews", "AI discovery", "Maturity assessment", "Gap analysis", "Findings and plan"],
-    [("What we review", ["Data Governance Policy and Framework (July 2024), data roles and responsibilities, and the data inventory", "Privacy, risk, security and procurement policies relevant to AI", "Committees, charters, and AI project, architecture and vendor records"]),
-     ("Who we engage", ["Executive sponsor, CEO Office and Data Governance Steering Committee members", "GRC, Legal & Regulatory Affairs, and Technology (IT incl. Data Engineering, Network, Cyber Security)", "Consumer, Business & Wholesale, Digital & CEX, Finance, HR and Internal Audit"]),
-     ("How we assess", ["Six domains: governance, risk & security, training, strategy & value, data & technology, privacy & data quality", "Scored against ISO/IEC 42001, NIST AI RMF and PDPL; gaps ranked by risk and effort", "Findings validated with the sponsor before the baseline is final"])], 1120000)
-row(3000000, ["Requirements baseline", "Principles & architecture", "Risk tiering & controls", "Policy, structure & RACI", "Oversight & KRIs", "Pilot & refine"],
-    [("What we build on", ["ISO/IEC 42001, 23894, 27090, EN 18286, IEEE 2863 and the NIST AI RMF", "Bahrain PDPL, ISO/IEC 27701 and the EU AI Act", "STC Bahrain's Data Governance Policy, Steering Committee and the findings from D1"]),
-     ("How we co-design", ["Working sessions with GRC, Legal & Regulatory Affairs, Cyber Security, IT and the business units", "Sponsor agrees principles and architecture before drafting; Internal Audit shapes the assurance model", "Pilot on real use cases before approval"]),
-     ("How the framework is built", ["Principles, policy and standards, procedures and templates, with one purpose per document", "Risk tiers, approval by tier, RACI, committee charters, KRIs and escalation routes", "Builds on the existing Steering Committee and delegated authorities"])], 1120000)
-row(4800000, ["Final review", "1-day workshop", "Handover"],
-    [("Review and approval pack", ["Walk the sponsor through the final D1 and D2 and close open comments", "Approval pack: framework, policy, RACI and KRI model as editable files"]),
-     ("Workshop with the Data Engineering team", ["How the framework is run: AI register, intake, risk tiering, approval and monitoring", "How data feeds the KRIs and reports; owners, cadence and tooling needs"]),
-     ("Handover to STC Bahrain", ["Editable files, templates and registers handed over", "Owners and operating calendar confirmed; stage gate G4 sign-off"])], 850000, chev_cols=[PLUM, GT, TEAL])
+row(1180000, "Current State Assessment", ["Document review", "Stakeholder interviews", "AI discovery", "Maturity assessment", "Gap analysis", "Findings and plan"],
+    [("What we review", ["Data Governance Policy, data roles and data inventory", "Privacy, risk, security and procurement policies", "Committees, charters and AI project and vendor records"]),
+     ("Who we engage", ["Executive sponsor, CEO Office and Steering Committee", "GRC, Legal & Regulatory, Technology (IT, Data Engineering, Network, Cyber Security)", "Business units, Finance, HR and Internal Audit"]),
+     ("How we assess", ["Six domains, from governance to privacy and data quality", "Scored against ISO/IEC 42001, NIST AI RMF and PDPL", "Gaps ranked by risk and effort; validated with the sponsor"])], 900000)
+row(3000000, "Framework and Governance Structure Development", ["Requirements baseline", "Principles & architecture", "Risk tiering & controls", "Policy, structure & RACI", "Oversight & KRIs", "Pilot & refine"],
+    [("What we build on", ["ISO/IEC 42001, 23894, 27090, EN 18286, IEEE 2863, NIST AI RMF", "Bahrain PDPL, ISO/IEC 27701 and the EU AI Act", "Existing Data Governance Policy and findings from D1"]),
+     ("How we co-design", ["Working sessions with GRC, Legal & Regulatory, Cyber Security, IT and business units", "Sponsor agrees principles and architecture before drafting", "Pilot on real use cases before approval"]),
+     ("How the framework is built", ["Principles, policy, procedures and templates", "Risk tiers, approval by tier, RACI and committee charters", "KRIs and escalation routes, built on the existing Steering Committee"])], 900000)
+row(4820000, "Knowledge Transfer and Sign-off", None,
+    [("Review and approval pack", ["Sponsor walkthrough of the final D1 and D2; open comments closed", "Approval pack as editable framework, policy, RACI and KRI files"]),
+     ("Workshop with the Data Engineering team", ["One day on how the framework is run: AI register, intake, tiering, approval, monitoring", "How data feeds KRIs and reports; owners, cadence, tooling needs"]),
+     ("Handover to STC Bahrain", ["Editable files, templates and registers handed over", "Owners and operating calendar confirmed; G4 sign-off"])], 820000)
 prs.save(OUT); print("saved", OUT)
