@@ -124,9 +124,8 @@ for tab, (y, h, lab) in zip(tabs, ROW):
     tab.left = Emu(70000); tab.width = Emu(280000); tab.top = Emu(y); tab.height = Emu(h)
     setpara(tab.text_frame.paragraphs[0], lab)
     for r in tab.text_frame.paragraphs[0].runs: r.font.size = Pt(8); r.font.bold = True
-TAB_FILL = [PLUM, GT, VIO]
-for tab, col in zip(tabs, TAB_FILL):
-    tab.fill.solid(); tab.fill.fore_color.rgb = col; tab.line.fill.background(); tab.shadow.inherit = False
+for tab in tabs:   # keep the template's own (green) fill; remove only the border
+    tab.line.fill.background()
 
 
 def rect(x, y, w, h, fill, shape=MSO_SHAPE.RECTANGLE):
@@ -185,5 +184,5 @@ row(3000000, "Framework and Governance Structure Development", ["Requirements ba
 row(4820000, "Knowledge Transfer and Sign-off", None,
     [("Review and approval pack", ["Sponsor walkthrough of the final D1 and D2; open comments closed", "Approval pack as editable framework, policy, RACI and KRI files"]),
      ("Workshop with the Data Engineering team", ["One day on how the framework is run: AI register, intake, tiering, approval, monitoring", "How data feeds KRIs and reports; owners, cadence, tooling needs"]),
-     ("Handover to STC Bahrain", ["Editable files, templates and registers handed over", "Owners and operating calendar confirmed; G4 sign-off"])], 820000)
+     ("Handover to STC Bahrain", ["Editable files, templates and registers handed over", "Owners and operating calendar confirmed; STC Bahrain formally accepts the handover"])], 820000)
 prs.save(OUT); print("saved", OUT)
