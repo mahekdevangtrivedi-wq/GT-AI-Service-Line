@@ -184,5 +184,5 @@ row(3000000, "Framework and Governance Structure Development", ["Requirements ba
 row(4820000, "Knowledge Transfer and Sign-off", None,
     [("Review and approval pack", ["Sponsor walkthrough of the final D1 and D2; open comments closed", "Approval pack as editable framework, policy, RACI and KRI files"]),
      ("Workshop with the Data Engineering team", ["One day on how the framework is run: AI register, intake, tiering, approval, monitoring", "How data feeds KRIs and reports; owners, cadence, tooling needs"]),
-     ("Handover to STC Bahrain", ["Editable files, templates and registers handed over", "Owners and operating calendar confirmed; STC Bahrain formally accepts the handover"])], 820000)
+     ("Handover to STC Bahrain", ["Editable files, templates and registers handed over", "Owners and operating calendar confirmed"])], 820000)
 prs.save(OUT); print("saved", OUT)
